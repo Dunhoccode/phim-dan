@@ -1345,11 +1345,15 @@ function yin(buf, sr) {
   return { f: sr / (tau + (den ? (x0 - x2) / (2 * den) : 0)), conf: 1 - d[tau] };
 }
 let micStream = null, analyser = null, tbuf = null, rafT = 0, lastDet = 0, lastHeard = 0, hist = [];
+let micLvl = 0;
 async function startMic() {
   setSession('play-and-record');
+  const c = ac(); /* tạo/đánh thức AudioContext ngay trong lúc bấm (Safari iPhone bắt buộc) */
   const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-  const c = ac(), src = c.createMediaStreamSource(st);
-  analyser = c.createAnalyser(); analyser.fftSize = 4096; src.connect(analyser);
+  if (c.state !== 'running') { try { await c.resume(); } catch (e) { /* thử lại ở tick */ } }
+  const src = c.createMediaStreamSource(st), sink = c.createGain();
+  analyser = c.createAnalyser(); analyser.fftSize = 4096; sink.gain.value = 0;
+  src.connect(analyser); analyser.connect(sink); sink.connect(c.destination); /* Safari chỉ chạy node nối tới loa */
   micStream = st; tbuf = new Float32Array(analyser.fftSize); tuner.running = true; hist = [];
   $('#micBtn span').textContent = 'Tắt micro'; $('#micMsg').hidden = true;
   $('#tCents').textContent = 'Gảy 1 dây…';
@@ -1365,9 +1369,11 @@ function tick() {
   if (!tuner.running) return;
   rafT = requestAnimationFrame(tick);
   const now = performance.now(); if (now - lastDet < 45) return; lastDet = now;
+  if (actx && actx.state !== 'running') actx.resume().catch(() => {});
   analyser.getFloatTimeDomainData(tbuf);
   let rms = 0; for (let i = 0; i < tbuf.length; i++) rms += tbuf[i] * tbuf[i]; rms = Math.sqrt(rms / tbuf.length);
-  if (rms < 0.006) { if (now - lastHeard > 1600) { $('#tStat').className = 'tstat'; $('#tStat').textContent = 'Đang nghe…'; } return; }
+  micLvl = 0.8 * micLvl + 0.2 * rms;
+  if (rms < 0.003) { if (now - lastHeard > 1600) { $('#tStat').className = 'tstat'; $('#tStat').textContent = micLvl > 0.0005 ? 'Đang nghe… gảy 1 dây' : 'Micro chưa có tín hiệu'; $('#tCents').textContent = actx ? 'Âm thanh: ' + actx.state + ' · mức mic ' + (micLvl * 1000).toFixed(1) : ''; } return; }
   const h = new Float32Array(tbuf.length >> 1); for (let i = 0; i < h.length; i++) h[i] = 0.5 * (tbuf[2 * i] + tbuf[2 * i + 1]);
   const r = yin(h, ac().sampleRate / 2); if (!r || r.conf < 0.82) return;
   if (hist.length && Math.abs(12 * Math.log2(r.f / hist[hist.length - 1])) > 0.8) hist = [];
@@ -1396,9 +1402,10 @@ $('#micBtn').addEventListener('click', async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nomedia');
     await startMic();
   } catch (err) {
+    stopMic();
     const m = $('#micMsg'); m.hidden = false;
     m.innerHTML = SANDBOX ? SELFHOST_MSG + ' Bạn vẫn chỉnh bằng tai được: chạm tên dây để nghe âm chuẩn.'
-      : 'Chưa dùng được micro. Hãy cho phép trang dùng micro trong cài đặt trình duyệt (trang cần mở qua https hoặc localhost).';
+      : 'Chưa dùng được micro (' + esc(err.name || err.message || err) + '). Trên iPhone: Cài đặt → Safari → Micrô → chọn Hỏi hoặc Cho phép, rồi tải lại trang và bấm Bật micro.';
   }
 });
 
@@ -1535,14 +1542,15 @@ let rec = null;
 async function startRec(kind) {
   if (rec) return;
   try {
-    let st; setSession('play-and-record');
+    let st; setSession('play-and-record'); const c0 = ac();
     if (kind === 'mic') st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     else {
       if (!navigator.mediaDevices.getDisplayMedia) throw new Error('nodisplay');
       st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
       if (!st.getAudioTracks().length) { st.getTracks().forEach(t => t.stop()); srcMsg('Chưa có âm thanh: khi chọn tab, nhớ bật <b>Chia sẻ âm thanh tab</b>.'); return; }
     }
-    const c = ac(), src = c.createMediaStreamSource(st), sp = c.createScriptProcessor(4096, 1, 1), g = c.createGain(), chunks = [];
+    if (c0.state !== 'running') { try { await c0.resume(); } catch (e) { /* bỏ qua */ } }
+    const c = c0, src = c.createMediaStreamSource(st), sp = c.createScriptProcessor(4096, 1, 1), g = c.createGain(), chunks = [];
     g.gain.value = 0; let lvl = 0; const t0 = performance.now();
     sp.onaudioprocess = e => { const d = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d)); let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] * d[i]; lvl = Math.sqrt(s / (d.length / 4)); };
     src.connect(sp); sp.connect(g); g.connect(c.destination);
