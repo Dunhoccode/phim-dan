@@ -1,0 +1,1351 @@
+{
+ "canh_1": {
+  "hash": "88869ca089586c1c5b76b06910b7ba3c608c585a",
+  "loiThoai": "Anh chị có biết bình gas nhà mình mang *số seri riêng* không?",
+  "file": "long_tieng/canh_1.mp3",
+  "thoiLuong": 3.84,
+  "tu": [
+   {
+    "text": "Anh",
+    "style": null,
+    "start": 0.121,
+    "end": 0.288
+   },
+   {
+    "text": "chị",
+    "style": null,
+    "start": 0.288,
+    "end": 0.49
+   },
+   {
+    "text": "có",
+    "style": null,
+    "start": 0.49,
+    "end": 0.669
+   },
+   {
+    "text": "biết",
+    "style": null,
+    "start": 0.669,
+    "end": 0.859
+   },
+   {
+    "text": "bình",
+    "style": null,
+    "start": 0.86,
+    "end": 1.074
+   },
+   {
+    "text": "gas",
+    "style": null,
+    "start": 1.074,
+    "end": 1.324
+   },
+   {
+    "text": "nhà",
+    "style": null,
+    "start": 1.324,
+    "end": 1.455
+   },
+   {
+    "text": "mình",
+    "style": null,
+    "start": 1.455,
+    "end": 1.657
+   },
+   {
+    "text": "mang",
+    "style": null,
+    "start": 1.657,
+    "end": 1.848
+   },
+   {
+    "text": "số",
+    "style": "cam",
+    "start": 1.848,
+    "end": 2.086
+   },
+   {
+    "text": "seri",
+    "style": "cam",
+    "start": 2.086,
+    "end": 2.49
+   },
+   {
+    "text": "riêng",
+    "style": "cam",
+    "start": 2.49,
+    "end": 2.776
+   },
+   {
+    "text": "không?",
+    "style": null,
+    "start": 2.776,
+    "end": 3.038
+   }
+  ],
+  "mocGoc": [
+   {
+    "text": "Anh",
+    "start": 0.121416,
+    "end": 0.288082
+   },
+   {
+    "text": "chị",
+    "start": 0.288083,
+    "end": 0.49045799999999995
+   },
+   {
+    "text": "có",
+    "start": 0.490458,
+    "end": 0.669041
+   },
+   {
+    "text": "biết",
+    "start": 0.669041,
+    "end": 0.859499
+   },
+   {
+    "text": "bình",
+    "start": 0.859541,
+    "end": 1.073791
+   },
+   {
+    "text": "gas",
+    "start": 1.073791,
+    "end": 1.323791
+   },
+   {
+    "text": "nhà",
+    "start": 1.323791,
+    "end": 1.4547489999999998
+   },
+   {
+    "text": "mình",
+    "start": 1.45475,
+    "end": 1.657125
+   },
+   {
+    "text": "mang",
+    "start": 1.657125,
+    "end": 1.847583
+   },
+   {
+    "text": "số",
+    "start": 1.847625,
+    "end": 2.085708
+   },
+   {
+    "text": "seri",
+    "start": 2.085708,
+    "end": 2.490458
+   },
+   {
+    "text": "riêng",
+    "start": 2.490458,
+    "end": 2.776166
+   },
+   {
+    "text": "không",
+    "start": 2.776208,
+    "end": 3.038124
+   }
+  ]
+ },
+ "canh_2": {
+  "hash": "961f411076cd642c67e902f65a7105a263b772ef",
+  "loiThoai": "Bình gas được *nạp* và ~kiểm định~ tại *nhà máy*. Mỗi bình có *số seri riêng* để ~truy xuất nguồn gốc~.",
+  "file": "long_tieng/canh_2.mp3",
+  "thoiLuong": 6.552,
+  "tu": [
+   {
+    "text": "Bình",
+    "style": null,
+    "start": 0.133,
+    "end": 0.336
+   },
+   {
+    "text": "gas",
+    "style": null,
+    "start": 0.336,
+    "end": 0.574
+   },
+   {
+    "text": "được",
+    "style": null,
+    "start": 0.574,
+    "end": 0.752
+   },
+   {
+    "text": "nạp",
+    "style": "cam",
+    "start": 0.752,
+    "end": 0.99
+   },
+   {
+    "text": "và",
+    "style": null,
+    "start": 0.99,
+    "end": 1.217
+   },
+   {
+    "text": "kiểm",
+    "style": "xanh",
+    "start": 1.217,
+    "end": 1.431
+   },
+   {
+    "text": "định",
+    "style": "xanh",
+    "start": 1.431,
+    "end": 1.657
+   },
+   {
+    "text": "tại",
+    "style": null,
+    "start": 1.657,
+    "end": 1.907
+   },
+   {
+    "text": "nhà",
+    "style": "cam",
+    "start": 1.907,
+    "end": 2.098
+   },
+   {
+    "text": "máy.",
+    "style": "cam",
+    "start": 2.098,
+    "end": 2.431
+   },
+   {
+    "text": "Mỗi",
+    "style": null,
+    "start": 3.25,
+    "end": 3.417
+   },
+   {
+    "text": "bình",
+    "style": null,
+    "start": 3.417,
+    "end": 3.667
+   },
+   {
+    "text": "có",
+    "style": null,
+    "start": 3.667,
+    "end": 3.821
+   },
+   {
+    "text": "số",
+    "style": "cam",
+    "start": 3.821,
+    "end": 4.048
+   },
+   {
+    "text": "seri",
+    "style": "cam",
+    "start": 4.048,
+    "end": 4.452
+   },
+   {
+    "text": "riêng",
+    "style": "cam",
+    "start": 4.452,
+    "end": 4.738
+   },
+   {
+    "text": "để",
+    "style": null,
+    "start": 4.738,
+    "end": 4.917
+   },
+   {
+    "text": "truy",
+    "style": "xanh",
+    "start": 4.917,
+    "end": 5.083
+   },
+   {
+    "text": "xuất",
+    "style": "xanh",
+    "start": 5.083,
+    "end": 5.321
+   },
+   {
+    "text": "nguồn",
+    "style": "xanh",
+    "start": 5.321,
+    "end": 5.548
+   },
+   {
+    "text": "gốc.",
+    "style": "xanh",
+    "start": 5.548,
+    "end": 5.75
+   }
+  ],
+  "mocGoc": [
+   {
+    "text": "Bình",
+    "start": 0.133333,
+    "end": 0.335708
+   },
+   {
+    "text": "gas",
+    "start": 0.335708,
+    "end": 0.5737909999999999
+   },
+   {
+    "text": "được",
+    "start": 0.573791,
+    "end": 0.7523740000000001
+   },
+   {
+    "text": "nạp",
+    "start": 0.752375,
+    "end": 0.9904580000000001
+   },
+   {
+    "text": "và",
+    "start": 0.990458,
+    "end": 1.216666
+   },
+   {
+    "text": "kiểm",
+    "start": 1.216666,
+    "end": 1.430957
+   },
+   {
+    "text": "định",
+    "start": 1.430958,
+    "end": 1.657124
+   },
+   {
+    "text": "tại",
+    "start": 1.657125,
+    "end": 1.907125
+   },
+   {
+    "text": "nhà",
+    "start": 1.907125,
+    "end": 2.0975829999999998
+   },
+   {
+    "text": "máy",
+    "start": 2.097625,
+    "end": 2.430958
+   },
+   {
+    "text": "Mỗi",
+    "start": 3.25,
+    "end": 3.416666
+   },
+   {
+    "text": "bình",
+    "start": 3.416666,
+    "end": 3.666666
+   },
+   {
+    "text": "có",
+    "start": 3.666666,
+    "end": 3.821416
+   },
+   {
+    "text": "số",
+    "start": 3.821416,
+    "end": 4.047624
+   },
+   {
+    "text": "seri",
+    "start": 4.047625,
+    "end": 4.452375
+   },
+   {
+    "text": "riêng",
+    "start": 4.452375,
+    "end": 4.738083
+   },
+   {
+    "text": "để",
+    "start": 4.738083,
+    "end": 4.916665999999999
+   },
+   {
+    "text": "truy",
+    "start": 4.916666,
+    "end": 5.083332
+   },
+   {
+    "text": "xuất",
+    "start": 5.083333,
+    "end": 5.321415999999999
+   },
+   {
+    "text": "nguồn",
+    "start": 5.321416,
+    "end": 5.547624
+   },
+   {
+    "text": "gốc",
+    "start": 5.547625,
+    "end": 5.75
+   }
+  ]
+ },
+ "canh_3": {
+  "hash": "f33a9a2cfda9f0a0160c60001ba62bc7c36a1394",
+  "loiThoai": "Khi giao nhận, hai bên bắt buộc lập *biên bản giao nhận*, ghi rõ *số seri* từng bình, đảm bảo ~an toàn~ và ~đúng quy định~ pháp luật.",
+  "file": "long_tieng/canh_3.mp3",
+  "thoiLuong": 7.344,
+  "tu": [
+   {
+    "text": "Khi",
+    "style": null,
+    "start": 0.121,
+    "end": 0.264
+   },
+   {
+    "text": "giao",
+    "style": null,
+    "start": 0.264,
+    "end": 0.455
+   },
+   {
+    "text": "nhận,",
+    "style": null,
+    "start": 0.455,
+    "end": 0.776
+   },
+   {
+    "text": "hai",
+    "style": null,
+    "start": 0.979,
+    "end": 1.145
+   },
+   {
+    "text": "bên",
+    "style": null,
+    "start": 1.145,
+    "end": 1.336
+   },
+   {
+    "text": "bắt",
+    "style": null,
+    "start": 1.336,
+    "end": 1.479
+   },
+   {
+    "text": "buộc",
+    "style": null,
+    "start": 1.479,
+    "end": 1.633
+   },
+   {
+    "text": "lập",
+    "style": null,
+    "start": 1.633,
+    "end": 1.788
+   },
+   {
+    "text": "biên",
+    "style": "cam",
+    "start": 1.788,
+    "end": 1.955
+   },
+   {
+    "text": "bản",
+    "style": "cam",
+    "start": 1.955,
+    "end": 2.157
+   },
+   {
+    "text": "giao",
+    "style": "cam",
+    "start": 2.157,
+    "end": 2.324
+   },
+   {
+    "text": "nhận,",
+    "style": "cam",
+    "start": 2.324,
+    "end": 2.645
+   },
+   {
+    "text": "ghi",
+    "style": null,
+    "start": 2.883,
+    "end": 3.038
+   },
+   {
+    "text": "rõ",
+    "style": null,
+    "start": 3.038,
+    "end": 3.229
+   },
+   {
+    "text": "số",
+    "style": "cam",
+    "start": 3.229,
+    "end": 3.455
+   },
+   {
+    "text": "seri",
+    "style": "cam",
+    "start": 3.455,
+    "end": 3.86
+   },
+   {
+    "text": "từng",
+    "style": null,
+    "start": 3.86,
+    "end": 4.062
+   },
+   {
+    "text": "bình,",
+    "style": null,
+    "start": 4.062,
+    "end": 4.348
+   },
+   {
+    "text": "đảm",
+    "style": null,
+    "start": 4.562,
+    "end": 4.752
+   },
+   {
+    "text": "bảo",
+    "style": null,
+    "start": 4.752,
+    "end": 4.955
+   },
+   {
+    "text": "an",
+    "style": "xanh",
+    "start": 4.955,
+    "end": 5.145
+   },
+   {
+    "text": "toàn",
+    "style": "xanh",
+    "start": 5.145,
+    "end": 5.431
+   },
+   {
+    "text": "và",
+    "style": null,
+    "start": 5.431,
+    "end": 5.598
+   },
+   {
+    "text": "đúng",
+    "style": "xanh",
+    "start": 5.598,
+    "end": 5.788
+   },
+   {
+    "text": "quy",
+    "style": "xanh",
+    "start": 5.788,
+    "end": 5.943
+   },
+   {
+    "text": "định",
+    "style": "xanh",
+    "start": 5.943,
+    "end": 6.157
+   },
+   {
+    "text": "pháp",
+    "style": null,
+    "start": 6.157,
+    "end": 6.348
+   },
+   {
+    "text": "luật.",
+    "style": null,
+    "start": 6.348,
+    "end": 6.538
+   }
+  ],
+  "mocGoc": [
+   {
+    "text": "Khi",
+    "start": 0.121416,
+    "end": 0.264291
+   },
+   {
+    "text": "giao",
+    "start": 0.264291,
+    "end": 0.45474899999999996
+   },
+   {
+    "text": "nhận",
+    "start": 0.45475,
+    "end": 0.7761659999999999
+   },
+   {
+    "text": "hai",
+    "start": 0.978583,
+    "end": 1.145249
+   },
+   {
+    "text": "bên",
+    "start": 1.14525,
+    "end": 1.3357080000000001
+   },
+   {
+    "text": "bắt",
+    "start": 1.335708,
+    "end": 1.478583
+   },
+   {
+    "text": "buộc",
+    "start": 1.478583,
+    "end": 1.633333
+   },
+   {
+    "text": "lập",
+    "start": 1.633333,
+    "end": 1.7880829999999999
+   },
+   {
+    "text": "biên",
+    "start": 1.788083,
+    "end": 1.954749
+   },
+   {
+    "text": "bản",
+    "start": 1.95475,
+    "end": 2.157125
+   },
+   {
+    "text": "giao",
+    "start": 2.157125,
+    "end": 2.3237910000000004
+   },
+   {
+    "text": "nhận",
+    "start": 2.323791,
+    "end": 2.645207
+   },
+   {
+    "text": "ghi",
+    "start": 2.883333,
+    "end": 3.038083
+   },
+   {
+    "text": "rõ",
+    "start": 3.038083,
+    "end": 3.228541
+   },
+   {
+    "text": "số",
+    "start": 3.228583,
+    "end": 3.454749
+   },
+   {
+    "text": "seri",
+    "start": 3.45475,
+    "end": 3.8595
+   },
+   {
+    "text": "từng",
+    "start": 3.859541,
+    "end": 4.061916
+   },
+   {
+    "text": "bình",
+    "start": 4.061916,
+    "end": 4.347624
+   },
+   {
+    "text": "đảm",
+    "start": 4.561916,
+    "end": 4.752374
+   },
+   {
+    "text": "bảo",
+    "start": 4.752375,
+    "end": 4.95475
+   },
+   {
+    "text": "an",
+    "start": 4.95475,
+    "end": 5.145207999999999
+   },
+   {
+    "text": "toàn",
+    "start": 5.14525,
+    "end": 5.4309579999999995
+   },
+   {
+    "text": "và",
+    "start": 5.430958,
+    "end": 5.597624000000001
+   },
+   {
+    "text": "đúng",
+    "start": 5.597625,
+    "end": 5.788082999999999
+   },
+   {
+    "text": "quy",
+    "start": 5.788083,
+    "end": 5.942833
+   },
+   {
+    "text": "định",
+    "start": 5.942875,
+    "end": 6.157125
+   },
+   {
+    "text": "pháp",
+    "start": 6.157125,
+    "end": 6.347582999999999
+   },
+   {
+    "text": "luật",
+    "start": 6.347625,
+    "end": 6.538082999999999
+   }
+  ]
+ },
+ "canh_4": {
+  "hash": "8a367b174007fdf18daffc9630f15e54cec35a50",
+  "loiThoai": "Lắp đặt xong, Gas 365 kiểm tra bằng *nước xà phòng*, không sủi bọt là ~không rò rỉ~. Sau đó bàn giao *số seri vỏ bình*, hai bên cùng *ký nhận* để quý khách ~yên tâm~ sử dụng.",
+  "file": "long_tieng/canh_4.mp3",
+  "thoiLuong": 11.472,
+  "tu": [
+   {
+    "text": "Lắp",
+    "style": null,
+    "start": 0.133,
+    "end": 0.288
+   },
+   {
+    "text": "đặt",
+    "style": null,
+    "start": 0.288,
+    "end": 0.443
+   },
+   {
+    "text": "xong,",
+    "style": null,
+    "start": 0.443,
+    "end": 0.8
+   },
+   {
+    "text": "Gas",
+    "style": null,
+    "start": 1.038,
+    "end": 1.24
+   },
+   {
+    "text": "365",
+    "style": null,
+    "start": 1.24,
+    "end": 2.133
+   },
+   {
+    "text": "kiểm",
+    "style": null,
+    "start": 2.133,
+    "end": 2.336
+   },
+   {
+    "text": "tra",
+    "style": null,
+    "start": 2.336,
+    "end": 2.574
+   },
+   {
+    "text": "bằng",
+    "style": null,
+    "start": 2.574,
+    "end": 2.752
+   },
+   {
+    "text": "nước",
+    "style": "cam",
+    "start": 2.752,
+    "end": 2.931
+   },
+   {
+    "text": "xà",
+    "style": "cam",
+    "start": 2.931,
+    "end": 3.133
+   },
+   {
+    "text": "phòng,",
+    "style": "cam",
+    "start": 3.133,
+    "end": 3.467
+   },
+   {
+    "text": "không",
+    "style": null,
+    "start": 3.669,
+    "end": 3.859
+   },
+   {
+    "text": "sủi",
+    "style": null,
+    "start": 3.86,
+    "end": 4.038
+   },
+   {
+    "text": "bọt",
+    "style": null,
+    "start": 4.038,
+    "end": 4.264
+   },
+   {
+    "text": "là",
+    "style": null,
+    "start": 4.264,
+    "end": 4.479
+   },
+   {
+    "text": "không",
+    "style": "xanh",
+    "start": 4.479,
+    "end": 4.729
+   },
+   {
+    "text": "rò",
+    "style": "xanh",
+    "start": 4.729,
+    "end": 4.919
+   },
+   {
+    "text": "rỉ.",
+    "style": "xanh",
+    "start": 4.919,
+    "end": 5.264
+   },
+   {
+    "text": "Sau",
+    "style": null,
+    "start": 6.083,
+    "end": 6.286
+   },
+   {
+    "text": "đó",
+    "style": null,
+    "start": 6.286,
+    "end": 6.536
+   },
+   {
+    "text": "bàn",
+    "style": null,
+    "start": 6.536,
+    "end": 6.738
+   },
+   {
+    "text": "giao",
+    "style": null,
+    "start": 6.738,
+    "end": 6.917
+   },
+   {
+    "text": "số",
+    "style": "cam",
+    "start": 6.917,
+    "end": 7.143
+   },
+   {
+    "text": "seri",
+    "style": "cam",
+    "start": 7.143,
+    "end": 7.583
+   },
+   {
+    "text": "vỏ",
+    "style": "cam",
+    "start": 7.583,
+    "end": 7.774
+   },
+   {
+    "text": "bình,",
+    "style": "cam",
+    "start": 7.774,
+    "end": 8.071
+   },
+   {
+    "text": "hai",
+    "style": null,
+    "start": 8.31,
+    "end": 8.476
+   },
+   {
+    "text": "bên",
+    "style": null,
+    "start": 8.476,
+    "end": 8.667
+   },
+   {
+    "text": "cùng",
+    "style": null,
+    "start": 8.667,
+    "end": 8.845
+   },
+   {
+    "text": "ký",
+    "style": "cam",
+    "start": 8.845,
+    "end": 8.988
+   },
+   {
+    "text": "nhận",
+    "style": "cam",
+    "start": 8.988,
+    "end": 9.262
+   },
+   {
+    "text": "để",
+    "style": null,
+    "start": 9.262,
+    "end": 9.417
+   },
+   {
+    "text": "quý",
+    "style": null,
+    "start": 9.417,
+    "end": 9.583
+   },
+   {
+    "text": "khách",
+    "style": null,
+    "start": 9.583,
+    "end": 9.833
+   },
+   {
+    "text": "yên",
+    "style": "xanh",
+    "start": 9.833,
+    "end": 9.976
+   },
+   {
+    "text": "tâm",
+    "style": "xanh",
+    "start": 9.976,
+    "end": 10.167
+   },
+   {
+    "text": "sử",
+    "style": null,
+    "start": 10.167,
+    "end": 10.369
+   },
+   {
+    "text": "dụng.",
+    "style": null,
+    "start": 10.369,
+    "end": 10.667
+   }
+  ],
+  "mocGoc": [
+   {
+    "text": "Lắp",
+    "start": 0.133333,
+    "end": 0.288083
+   },
+   {
+    "text": "đặt",
+    "start": 0.288083,
+    "end": 0.442833
+   },
+   {
+    "text": "xong",
+    "start": 0.442875,
+    "end": 0.8
+   },
+   {
+    "text": "Gas",
+    "start": 1.038083,
+    "end": 1.240458
+   },
+   {
+    "text": "365",
+    "start": 1.240458,
+    "end": 2.1333329
+   },
+   {
+    "text": "kiểm",
+    "start": 2.133333,
+    "end": 2.335708
+   },
+   {
+    "text": "tra",
+    "start": 2.335708,
+    "end": 2.573791
+   },
+   {
+    "text": "bằng",
+    "start": 2.573791,
+    "end": 2.752374
+   },
+   {
+    "text": "nước",
+    "start": 2.752375,
+    "end": 2.930958
+   },
+   {
+    "text": "xà",
+    "start": 2.930958,
+    "end": 3.133333
+   },
+   {
+    "text": "phòng",
+    "start": 3.133333,
+    "end": 3.466666
+   },
+   {
+    "text": "không",
+    "start": 3.669041,
+    "end": 3.859499
+   },
+   {
+    "text": "sủi",
+    "start": 3.859541,
+    "end": 4.038082
+   },
+   {
+    "text": "bọt",
+    "start": 4.038083,
+    "end": 4.264291
+   },
+   {
+    "text": "là",
+    "start": 4.264291,
+    "end": 4.478582
+   },
+   {
+    "text": "không",
+    "start": 4.478583,
+    "end": 4.728583
+   },
+   {
+    "text": "rò",
+    "start": 4.728583,
+    "end": 4.919041
+   },
+   {
+    "text": "rỉ",
+    "start": 4.919041,
+    "end": 5.264291
+   },
+   {
+    "text": "Sau",
+    "start": 6.083333,
+    "end": 6.285708
+   },
+   {
+    "text": "đó",
+    "start": 6.285708,
+    "end": 6.535708
+   },
+   {
+    "text": "bàn",
+    "start": 6.535708,
+    "end": 6.738083
+   },
+   {
+    "text": "giao",
+    "start": 6.738083,
+    "end": 6.916665999999999
+   },
+   {
+    "text": "số",
+    "start": 6.916666,
+    "end": 7.142874
+   },
+   {
+    "text": "seri",
+    "start": 7.142875,
+    "end": 7.583333
+   },
+   {
+    "text": "vỏ",
+    "start": 7.583333,
+    "end": 7.773790999999999
+   },
+   {
+    "text": "bình",
+    "start": 7.773791,
+    "end": 8.071416
+   },
+   {
+    "text": "hai",
+    "start": 8.309541,
+    "end": 8.476206999999999
+   },
+   {
+    "text": "bên",
+    "start": 8.476208,
+    "end": 8.666666
+   },
+   {
+    "text": "cùng",
+    "start": 8.666666,
+    "end": 8.845248999999999
+   },
+   {
+    "text": "ký",
+    "start": 8.84525,
+    "end": 8.988083
+   },
+   {
+    "text": "nhận",
+    "start": 8.988083,
+    "end": 9.261873999999999
+   },
+   {
+    "text": "để",
+    "start": 9.261916,
+    "end": 9.416666
+   },
+   {
+    "text": "quý",
+    "start": 9.416666,
+    "end": 9.583331999999999
+   },
+   {
+    "text": "khách",
+    "start": 9.583333,
+    "end": 9.833333
+   },
+   {
+    "text": "yên",
+    "start": 9.833333,
+    "end": 9.976208
+   },
+   {
+    "text": "tâm",
+    "start": 9.976208,
+    "end": 10.166666
+   },
+   {
+    "text": "sử",
+    "start": 10.166666,
+    "end": 10.369041
+   },
+   {
+    "text": "dụng",
+    "start": 10.369041,
+    "end": 10.666666
+   }
+  ]
+ },
+ "canh_5": {
+  "hash": "289a86c470b014ccab8b953bdd449c5f57acb75f",
+  "loiThoai": "*Gas 365*, ~an toàn~ từ nhà máy đến bếp nhà bạn. Gọi ngay *0926.555.365*!",
+  "file": "long_tieng/canh_5.mp3",
+  "thoiLuong": 8.544,
+  "tu": [
+   {
+    "text": "Gas",
+    "style": "cam",
+    "start": 0.121,
+    "end": 0.288
+   },
+   {
+    "text": "365,",
+    "style": "cam",
+    "start": 0.288,
+    "end": 1.3
+   },
+   {
+    "text": "an",
+    "style": "xanh",
+    "start": 1.538,
+    "end": 1.717
+   },
+   {
+    "text": "toàn",
+    "style": "xanh",
+    "start": 1.717,
+    "end": 1.955
+   },
+   {
+    "text": "từ",
+    "style": null,
+    "start": 1.955,
+    "end": 2.11
+   },
+   {
+    "text": "nhà",
+    "style": null,
+    "start": 2.11,
+    "end": 2.276
+   },
+   {
+    "text": "máy",
+    "style": null,
+    "start": 2.276,
+    "end": 2.574
+   },
+   {
+    "text": "đến",
+    "style": null,
+    "start": 2.574,
+    "end": 2.8
+   },
+   {
+    "text": "bếp",
+    "style": null,
+    "start": 2.8,
+    "end": 3.002
+   },
+   {
+    "text": "nhà",
+    "style": null,
+    "start": 3.002,
+    "end": 3.157
+   },
+   {
+    "text": "bạn.",
+    "style": null,
+    "start": 3.157,
+    "end": 3.455
+   },
+   {
+    "text": "Gọi",
+    "style": null,
+    "start": 4.286,
+    "end": 4.524
+   },
+   {
+    "text": "ngay",
+    "style": null,
+    "start": 4.524,
+    "end": 4.786
+   },
+   {
+    "text": "0926.555.365!",
+    "style": "cam",
+    "start": 4.786,
+    "end": 7.726
+   }
+  ],
+  "mocGoc": [
+   {
+    "text": "Gas",
+    "start": 0.121416,
+    "end": 0.288082
+   },
+   {
+    "text": "365",
+    "start": 0.288083,
+    "end": 1.2999990000000001
+   },
+   {
+    "text": "an",
+    "start": 1.538083,
+    "end": 1.716666
+   },
+   {
+    "text": "toàn",
+    "start": 1.716666,
+    "end": 1.954749
+   },
+   {
+    "text": "từ",
+    "start": 1.95475,
+    "end": 2.1095
+   },
+   {
+    "text": "nhà",
+    "start": 2.109541,
+    "end": 2.2762070000000003
+   },
+   {
+    "text": "máy",
+    "start": 2.276208,
+    "end": 2.573791
+   },
+   {
+    "text": "đến",
+    "start": 2.573791,
+    "end": 2.799999
+   },
+   {
+    "text": "bếp",
+    "start": 2.8,
+    "end": 3.002375
+   },
+   {
+    "text": "nhà",
+    "start": 3.002375,
+    "end": 3.1571249999999997
+   },
+   {
+    "text": "bạn",
+    "start": 3.157125,
+    "end": 3.45475
+   },
+   {
+    "text": "Gọi",
+    "start": 4.285708,
+    "end": 4.523790999999999
+   },
+   {
+    "text": "ngay",
+    "start": 4.523791,
+    "end": 4.785707
+   },
+   {
+    "text": "không",
+    "start": 4.785708,
+    "end": 4.999999
+   },
+   {
+    "text": "chín",
+    "start": 5.0,
+    "end": 5.214291
+   },
+   {
+    "text": "hai",
+    "start": 5.214291,
+    "end": 5.404749
+   },
+   {
+    "text": "sáu",
+    "start": 5.40475,
+    "end": 5.821416
+   },
+   {
+    "text": "năm",
+    "start": 6.011916,
+    "end": 6.261916
+   },
+   {
+    "text": "năm",
+    "start": 6.261916,
+    "end": 6.452374
+   },
+   {
+    "text": "năm",
+    "start": 6.452375,
+    "end": 6.773791
+   },
+   {
+    "text": "ba",
+    "start": 6.952375,
+    "end": 7.166666
+   },
+   {
+    "text": "sáu",
+    "start": 7.166666,
+    "end": 7.404749
+   },
+   {
+    "text": "năm",
+    "start": 7.40475,
+    "end": 7.726166
+   }
+  ]
+ }
+}

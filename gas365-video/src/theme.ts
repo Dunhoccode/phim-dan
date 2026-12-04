@@ -1,0 +1,26 @@
+export const C = {
+  nen: '#111111',
+  cam: '#FF6B00',
+  camSang: '#FF8A33',
+  camToi: '#C95200',
+  xanh: '#00A86B',
+  xanhSang: '#2BD493',
+  xanhToi: '#007A4E',
+  trang: '#FFFFFF',
+  kem: '#F5F1E8',
+  chuToi: '#161616',
+  xam: '#8A9099',
+  // vật thể
+  binh: '#D93A2B',
+  binhSang: '#F0594A',
+  binhToi: '#A72A1E',
+  dong: '#E0A93B',
+  kimLoai: '#6B7280',
+  kimLoaiSang: '#AEB4BD',
+  kimLoaiToi: '#3A414B',
+  da: '#F6C9A0',
+  daToi: '#E5A97E',
+  toc: '#231A17',
+  quan: '#1F2A44',
+};
+export const FONT = "'Be Vietnam Pro', sans-serif";

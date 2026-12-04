@@ -1,0 +1,30 @@
+{
+  "name": "gas365-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video quảng cáo dọc Gas 365 – quy trình bình gas (Remotion)",
+  "scripts": {
+    "long-tieng": "python3 scripts/tao_long_tieng.py",
+    "chuan-bi": "node scripts/chuan_bi_tai_nguyen.mjs",
+    "studio": "npm run chuan-bi && remotion studio",
+    "xem-truoc": "npm run chuan-bi && node scripts/xem_truoc.mjs",
+    "render": "npm run chuan-bi && remotion render Gas365 out/_ban_tho.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --color-space=bt709 --audio-codec=aac --audio-bitrate=192k && node scripts/chuan_hoa_am_thanh.mjs",
+    "tat-ca": "npm run long-tieng && npm run render",
+    "typecheck": "tsc --noEmit",
+    "hieu-ung": "bash scripts/tao_hieu_ung.sh"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

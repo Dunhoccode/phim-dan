@@ -1,0 +1,2 @@
+Chép 1 file nhạc (.mp3 / .wav / .m4a) vào đây để làm nhạc nền (âm lượng 15%).
+Không có file nào thì video không có nhạc nền.

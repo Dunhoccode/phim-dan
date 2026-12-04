@@ -1,0 +1,63 @@
+// Tìm nhạc nền (assets/music) và video tự quay (assets/clips/canh_N.mp4),
+// chép vào public/_assets/ và ghi danh sách vào src/tai_nguyen.json.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const NHAC = path.join(GOC, 'assets', 'music');
+const CLIPS = path.join(GOC, 'assets', 'clips');
+const DICH = path.join(GOC, 'public', '_assets');
+const FILE_JSON = path.join(GOC, 'src', 'tai_nguyen.json');
+
+const chep = (nguon, ten) => {
+  fs.mkdirSync(DICH, {recursive: true});
+  const dich = path.join(DICH, ten);
+  const a = fs.statSync(nguon);
+  const b = fs.existsSync(dich) ? fs.statSync(dich) : null;
+  if (!b || b.size !== a.size || b.mtimeMs < a.mtimeMs) fs.copyFileSync(nguon, dich);
+  return `_assets/${ten}`;
+};
+const docThuMuc = (d) => (fs.existsSync(d) ? fs.readdirSync(d).sort() : []);
+
+const ketQua = {nhac: null, clips: {}};
+const fileNhac = docThuMuc(NHAC).find((f) => /\.(mp3|wav|m4a|aac|ogg)$/i.test(f));
+if (fileNhac) {
+  ketQua.nhac = chep(path.join(NHAC, fileNhac), 'nhac' + path.extname(fileNhac).toLowerCase());
+  console.log(`♪ Nhạc nền: assets/music/${fileNhac}`);
+} else {
+  console.log('♪ Không có nhạc trong assets/music -> bỏ qua nhạc nền.');
+}
+for (const f of docThuMuc(CLIPS)) {
+  const m = f.match(/^canh_(\d+)\.(mp4|mov|webm|m4v)$/i);
+  if (!m) continue;
+  ketQua.clips[`canh_${m[1]}`] = chep(path.join(CLIPS, f), `canh_${m[1]}${path.extname(f).toLowerCase()}`);
+  console.log(`▶ Cảnh ${m[1]}: dùng video tự quay assets/clips/${f}`);
+}
+if (!Object.keys(ketQua.clips).length) console.log('▶ Không có video tự quay -> dùng minh hoạ động.');
+
+const moi = JSON.stringify(ketQua, null, 1) + '\n';
+if (!fs.existsSync(FILE_JSON) || fs.readFileSync(FILE_JSON, 'utf8') !== moi) fs.writeFileSync(FILE_JSON, moi);
+
+// Kiểm tra lời thoại đã được tạo giọng đọc chưa
+const noiDung = JSON.parse(fs.readFileSync(path.join(GOC, 'noi_dung.json'), 'utf8'));
+const fileTG = path.join(GOC, 'public', 'long_tieng', 'thoi_gian.json');
+if (!fs.existsSync(fileTG)) {
+  console.error('✗ Chưa có lồng tiếng. Chạy: npm run long-tieng');
+  process.exit(1);
+}
+const tg = JSON.parse(fs.readFileSync(fileTG, 'utf8'));
+const lech = noiDung.canh.filter((c) => !tg[c.id] || tg[c.id].loiThoai !== c.loiThoai);
+if (lech.length) {
+  console.error(`✗ Lời thoại ${lech.map((c) => c.id).join(', ')} đã sửa nhưng chưa tạo lại giọng đọc. Chạy: npm run long-tieng`);
+  process.exit(1);
+}
+let tong = 0;
+for (const c of noiDung.canh) {
+  const v = tg[c.id];
+  const soCau = v.tu.filter((w, i) => i < v.tu.length - 1 && /[.!?…]["”']?$/.test(w.text)).length;
+  tong += c.truoc + v.thoiLuong + soCau * (c.nghiGiuaCau ?? 0) + c.sau;
+}
+const {toiThieu = 0, toiDa = 999} = noiDung.thoiLuongVideo ?? {};
+console.log(`⏱  Thời lượng: ${Math.max(tong, toiThieu).toFixed(1)} giây${tong < toiThieu ? ` (theo lời thoại ${tong.toFixed(1)}s, kéo dài cho đủ ${toiThieu}s)` : ''}`);
+if (tong > toiDa) console.warn(`! Video dài hơn ${toiDa}s – nên rút gọn lời thoại hoặc giảm "truoc"/"sau".`);

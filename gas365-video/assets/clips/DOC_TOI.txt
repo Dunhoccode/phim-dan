@@ -1,0 +1,2 @@
+Đặt video tự quay vào đây với tên canh_1.mp4, canh_2.mp4, ... canh_5.mp4 (quay dọc 9:16).
+Mỗi file sẽ làm nền cho cảnh tương ứng; cảnh nào không có file thì dùng minh hoạ động.
