@@ -3,3 +3,5 @@ out/xem_truoc/
 public/_assets/
 *.log
 out/_ban_tho.mp4
+blender/_tex/
+out/blender/

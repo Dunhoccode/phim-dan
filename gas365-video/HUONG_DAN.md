@@ -65,6 +65,21 @@ Sửa xong chạy **`npm run tat-ca`** là có video mới (khoảng 2–3 phút
 
 Không có thì video dùng minh hoạ động và hiệu ứng âm thanh nhẹ (tiếng máy, tiếng dế, tiếng đồng hồ – không phải nhạc).
 
+## Cảnh 3D bằng Blender (thử nghiệm)
+
+`blender/binh_gas_3d.py` dựng bình gas 3D bằng code (vỏ, quai có lỗ tay cầm, van đồng, màng co in "GAS 365",
+tem chống giả hologram, số seri, dải "ĐÃ KIỂM ĐỊNH", số kiểm định, nhãn LPG 12 KG) và render bằng Cycles.
+
+```bash
+pip install bpy pillow                                  # Blender dạng gói Python (~400 MB)
+python3 blender/binh_gas_3d.py --thu 45 --ti-le 50      # xem nhanh 1 khung
+python3 blender/binh_gas_3d.py --mau 24                 # cả clip 3 giây -> out/blender/binh_xoay.mp4
+python3 blender/binh_gas_3d.py --luu-blend              # lưu thêm .blend để mở bằng Blender
+```
+
+Máy không có card đồ hoạ nên render bằng CPU: ~30 giây/khung ở 1080×1920 (3 giây video ≈ 45–50 phút).
+Số seri lấy từ `soSeri` trong `noi_dung.json`.
+
 ## Sửa sâu hơn (hình ảnh)
 
 | File | Nội dung |
