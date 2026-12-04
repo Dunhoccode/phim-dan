@@ -1,48 +1,78 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile} from 'remotion';
 import {Scene1Hook} from './scenes/Scene1Hook';
-import {Scene2Factory} from './scenes/Scene2Factory';
-import {Scene3Delivery} from './scenes/Scene3Delivery';
-import {Scene4Customer} from './scenes/Scene4Customer';
-import {Scene5CTA} from './scenes/Scene5CTA';
+import {Scene2Product} from './scenes/Scene2Product';
+import {Scene3Factory} from './scenes/Scene3Factory';
+import {Scene4Distribution} from './scenes/Scene4Distribution';
+import {Scene5Check} from './scenes/Scene5Check';
+import {Scene6Receipt} from './scenes/Scene6Receipt';
+import {Scene7End} from './scenes/Scene7End';
 import {Enter, Sfx} from './scenes/shared';
 import {C} from './theme';
 import {CANH, Canh, NHAC, NOI_DUNG, T_CHUYEN, TONG_KHUNG} from './timeline';
 import {Captions, MocAnToan, TopBar} from './ui/Overlay';
 
-const CANH_COMP: Record<string, React.FC<{canh: Canh}>> = {
-  canh_1: Scene1Hook,
-  canh_2: Scene2Factory,
-  canh_3: Scene3Delivery,
-  canh_4: Scene4Customer,
-  canh_5: Scene5CTA,
+/** "loai" trong noi_dung.json -> hình minh hoạ của cảnh */
+const THEO_LOAI: Record<string, React.FC<{canh: Canh}>> = {
+  hook: Scene1Hook,
+  san_pham: Scene2Product,
+  nha_may: Scene3Factory,
+  phan_phoi: Scene4Distribution,
+  kiem_tra: Scene5Check,
+  phieu_giao_nhan: Scene6Receipt,
+  ket: Scene7End,
 };
 
-const [c1, c2, c3, c4, c5] = CANH;
+const theoLoai = (loai: string) => CANH.find((c) => c.cfg.loai === loai);
 
-// Mốc "ĐỘ AN TOÀN" tăng dần theo lời thoại
-const MOC_AN_TOAN: MocAnToan[] = [
-  {f: c2.from + c2.cue('nạp', 2.2), v: 20},
-  {f: c2.from + c2.cue('kiểm định', 2.8) + 24, v: 40},
-  {f: c2.from + c2.cue('truy xuất', 6.5), v: 50},
-  {f: c3.from + c3.cue('số seri', 6.5) + 30, v: 65},
-  {f: c3.from + c3.cue('quy định', 8.5), v: 80},
-  {f: c4.from + c4.cue('không rò rỉ', 6.8), v: 90},
-  {f: c4.from + c4.cue('ký nhận', 12.4) + 16, v: 100},
-];
+/** khung tuyệt đối khi giọng đọc nói tới cụm từ trong cảnh `loai` */
+const moc = (loai: string, cum: string, duPhong: number, lech = 0, lanThu = 1): number | null => {
+  const c = theoLoai(loai);
+  return c ? c.from + c.cue(cum, duPhong, lanThu) + lech : null;
+};
 
+// Đồng hồ "ĐỘ AN TOÀN" tăng dần theo từng điều được nói tới
+const MOC_AN_TOAN: MocAnToan[] = (
+  [
+    [moc('san_pham', 'tiêu chuẩn', 1.9, 6), 15],
+    [moc('san_pham', 'số seri', 3.1, 6), 30],
+    [moc('san_pham', 'số kiểm định', 5.0, 6), 45],
+    [moc('san_pham', '12kg', 7.8, 8), 55],
+    [moc('nha_may', 'chiết nạp', 1.35, 20), 62],
+    [moc('nha_may', 'tem chống', 3.9, 6), 70],
+    [moc('phan_phoi', 'quý khách', 3.75, 2), 75],
+    [moc('kiem_tra', 'đầy đủ', 3.6, 0), 85],
+    [moc('kiem_tra', 'trọng lượng', 4.9, 20), 90],
+    [moc('phieu_giao_nhan', 'phiếu giao nhận', 2.5, 10), 95],
+    [moc('phieu_giao_nhan', 'quyền lợi', 5.3, 0), 100],
+  ] as [number | null, number][]
+)
+  .filter((m): m is [number, number] => m[0] !== null)
+  .map(([f, v]) => ({f, v}));
+
+// Chip "BƯỚC x/n" lấy từ chữ trên thẻ trắng ("BƯỚC 2: ..."), cảnh không có bước thì lấy nhãn ("GIỚI THIỆU")
+const SO_BUOC = CANH.filter((c) => /^BƯỚC\s*\d+/i.test(c.cfg.chuTrenManHinh ?? '')).length;
+const nhanBuoc = (c: Canh) => {
+  const t = (c.cfg.chuTrenManHinh ?? '').trim();
+  const m = t.match(/^BƯỚC\s*(\d+)/i);
+  if (m) return `BƯỚC ${m[1]}/${SO_BUOC}`;
+  return t.includes(':') ? t.split(':')[0].trim() : '';
+};
 const buocTheoKhung = (f: number) => {
-  if (f >= c4.from) return 'BƯỚC 3/3';
-  if (f >= c3.from) return 'BƯỚC 2/3';
-  return 'BƯỚC 1/3';
+  const c = [...CANH].reverse().find((x) => f >= x.from);
+  return c ? nhanBuoc(c) : '';
 };
+
+const canhKet = theoLoai('ket');
+const TOPBAR_TU = CANH[1] ? CANH[1].from + 4 : 0;
+const TOPBAR_DEN = canhKet ? canhKet.from + 4 : TONG_KHUNG + 30;
 
 export const Gas365: React.FC = () => {
   const amNhac = NOI_DUNG.amLuongNhacNen ?? 0.15;
   return (
     <AbsoluteFill style={{background: C.nen}}>
       {CANH.map((c, i) => {
-        const Comp = CANH_COMP[c.id];
+        const Comp = THEO_LOAI[c.cfg.loai ?? ''];
         if (!Comp) return null;
         return (
           <Sequence
@@ -58,7 +88,7 @@ export const Gas365: React.FC = () => {
         );
       })}
 
-      <TopBar moc={MOC_AN_TOAN} hienTu={c2.from + 4} anTu={c5.from + 4} buocTheoKhung={buocTheoKhung} />
+      <TopBar moc={MOC_AN_TOAN} hienTu={TOPBAR_TU} anTu={TOPBAR_DEN} buocTheoKhung={buocTheoKhung} />
       <Captions />
 
       {/* Lồng tiếng: mỗi cảnh 1 file mp3, cắt theo câu để chèn khoảng nghỉ */}
@@ -98,5 +128,3 @@ export const Gas365: React.FC = () => {
     </AbsoluteFill>
   );
 };
-
-export {c1};

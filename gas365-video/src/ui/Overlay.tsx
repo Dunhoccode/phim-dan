@@ -6,7 +6,7 @@ import {CANH, Tu} from '../timeline';
 import {Flame, TextArrow} from './common';
 
 /* ------------------------------------------------------------------ */
-/*  Thanh trên: chip GAS 365 + BƯỚC x/3 + đồng hồ ĐỘ AN TOÀN            */
+/*  Thanh trên: chip GAS 365 + BƯỚC x/n + đồng hồ ĐỘ AN TOÀN            */
 /* ------------------------------------------------------------------ */
 export type MocAnToan = {f: number; v: number};
 

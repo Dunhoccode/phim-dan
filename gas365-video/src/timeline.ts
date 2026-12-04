@@ -15,6 +15,7 @@ type CanhCfg = (typeof noiDung.canh)[number] & {
   tieuDeMoDau?: string;
   phuDeMoDau?: string;
   soSeri?: string;
+  loai?: string;
 };
 type DuLieuTG = {file: string; thoiLuong: number; tu: Tu[]};
 

@@ -1,0 +1,301 @@
+import React from 'react';
+import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {EASE_IO, pop, prog} from '../anim';
+import {Cylinder} from '../art/Cylinder';
+import {Kitchen} from '../art/Kitchen';
+import {Scale} from '../art/Scale';
+import {C, FONT} from '../theme';
+import type {Canh} from '../timeline';
+import {CheckCircle} from '../ui/common';
+import {IconLoupe, XCircle} from '../ui/Icons';
+import {StepCard} from '../ui/Overlay';
+import {Ambience, Camera, ClipBg, Pill, Sfx, Shot, Vignette} from './shared';
+
+/* cận cảnh cổ bình khi nhận (giống cảnh nhà máy) */
+const CW = 760;
+const K = CW / 200;
+const LEFT = 160;
+const TOP = 557;
+const P = (ux: number, uy: number) => ({x: LEFT + ux * K, y: TOP + (uy + 40) * K});
+
+/** Kính lúp phóng to một vùng của bình */
+const Loupe: React.FC<{x: number; y: number; r: number; zoom: number; holo: number}> = ({x, y, r, zoom, holo}) => (
+  <div style={{position: 'absolute', left: x - r, top: y - r, width: r * 2, height: r * 2}}>
+    <div style={{position: 'absolute', inset: 0, borderRadius: '50%', overflow: 'hidden', background: '#2a1a14'}}>
+      <div style={{position: 'absolute', left: (LEFT - x) * zoom + r, top: (TOP - y) * zoom + r}}>
+        <Cylinder width={CW * zoom} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={holo} />
+      </div>
+      <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,0.28), rgba(255,255,255,0) 45%)'}} />
+    </div>
+    <div style={{position: 'absolute', inset: -14, borderRadius: '50%', border: '16px solid #2B3038', boxShadow: '0 16px 30px rgba(0,0,0,0.55), inset 0 0 0 4px #5C636D'}} />
+    <div
+      style={{
+        position: 'absolute',
+        left: r * 1.62,
+        top: r * 1.62,
+        width: 64,
+        height: 230,
+        borderRadius: 30,
+        background: `linear-gradient(90deg, ${C.camToi}, ${C.cam})`,
+        transform: 'rotate(-45deg)',
+        transformOrigin: '32px 0',
+        boxShadow: '0 12px 24px rgba(0,0,0,0.5)',
+      }}
+    />
+  </div>
+);
+
+const CheckTag: React.FC<{text: string; p: number; ok: number; style: React.CSSProperties}> = ({text, p, ok, style}) => (
+  <div
+    style={{
+      position: 'absolute',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      padding: '10px 26px 10px 12px',
+      borderRadius: 999,
+      border: '4px solid #fff',
+      background: ok > 0.5 ? C.xanh : 'rgba(20,20,20,0.92)',
+      color: '#fff',
+      fontFamily: FONT,
+      fontWeight: 800,
+      fontSize: 40,
+      whiteSpace: 'nowrap',
+      boxShadow: '0 10px 24px rgba(0,0,0,0.5)',
+      transform: `scale(${p})`,
+      opacity: Math.min(1, p * 2),
+      ...style,
+    }}
+  >
+    <div style={{width: 54, height: 54, position: 'relative'}}>
+      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 1 - ok}}>
+        <IconLoupe size={46} />
+      </div>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${ok})`}}>
+        <CheckCircle size={54} />
+      </div>
+    </div>
+    {text}
+  </div>
+);
+
+/* 3 bình trên cân: thiếu 10kg, thiếu 11kg, đủ 12kg – bình thiếu vẽ nhỏ hơn (minh hoạ) */
+const DAY_CAN = 1000;
+const BINH = [
+  {kg: 10, w: 196, cx: 192, du: false},
+  {kg: 11, w: 232, cx: 520, du: false},
+  {kg: 12, w: 272, cx: 862, du: true},
+];
+
+/**
+ * CẢNH 5 – BƯỚC 3: khi nhận gas kiểm tra tem, màng co và trọng lượng (tránh bình thiếu 10–11kg).
+ */
+export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
+  const f = useCurrentFrame();
+  const fTem = canh.cue('tem', 2.4);
+  const fNiem = canh.cue('niêm màng co', 2.9);
+  const fDay = canh.cue('đầy đủ', 3.6);
+  const fKiem2 = canh.cue('kiểm tra trọng lượng', 4.5);
+  const fTrong = canh.cue('trọng lượng', 4.9);
+  const fThieu = canh.cue('bình thiếu', 6.4);
+  const f10 = canh.cue('10', 7.4);
+  const f11 = canh.cue('11kg', 7.7);
+  const s2 = fKiem2 - 8;
+
+  /* ---- shot 1: kính lúp soi tem + màng co ---- */
+  const tem = P(100, 47);
+  const film = P(90, 27);
+  const r = 150;
+  const vao = prog(f, 8, 16, EASE_IO);
+  const toiMang = prog(f, fNiem - 6, 12, EASE_IO);
+  const rut = prog(f, fDay - 2, 14, EASE_IO);
+  const lx = interpolate(vao, [0, 1], [1300, tem.x]) + (film.x - tem.x) * toiMang + rut * 800;
+  const ly = interpolate(vao, [0, 1], [1600, tem.y]) + (film.y - tem.y) * toiMang + rut * 900;
+  const zoom = 1.75;
+  const tTem = pop(f, fTem - 2, 12, 200);
+  const tMang = pop(f, fNiem - 2, 12, 200);
+  const okTem = pop(f, fDay - 2, 11, 220);
+  const okMang = pop(f, fDay + 3, 11, 220);
+  const banner = pop(f, fDay + 6, 12, 190);
+
+  /* ---- shot 2: cân ---- */
+  const v12 = pop(f, s2 + 2, 14, 140);
+  const can12 = prog(f, fTrong - 4, 22);
+  const sang = prog(f, fThieu - 12, 16, EASE_IO); // bình 12 dịch phải, 2 bình thiếu trượt vào
+  const vThieu = pop(f, fThieu - 10, 14, 140);
+  const canThieu = prog(f, fThieu - 2, 18);
+  const nhan10 = pop(f, f10 - 2, 10, 230);
+  const nhan11 = pop(f, f11 - 2, 10, 230);
+  const nhan12 = pop(f, fTrong + 20, 12, 200);
+  const minhHoa = prog(f, fThieu, 14);
+
+  const binh = BINH.map((b, i) => {
+    const pNhan = i === 0 ? nhan10 : i === 1 ? nhan11 : nhan12;
+    const fNhan = i === 0 ? f10 : f11;
+    if (b.du) {
+      const cx = interpolate(sang, [0, 1], [540, b.cx]);
+      return {...b, cx, y: (1 - v12) * 900, can: 12 * can12, hien: f >= s2, reading: f >= fTrong - 4, pNhan, fNhan, xong: can12 >= 1};
+    }
+    const cx = b.cx - (1 - vThieu) * 900;
+    return {...b, cx, y: 0, can: b.kg * canThieu, hien: f >= fThieu - 10, reading: f >= fThieu - 2, pNhan, fNhan, xong: canThieu >= 1};
+  });
+
+  if (canh.clip) {
+    return (
+      <AbsoluteFill>
+        <ClipBg src={canh.clip} />
+        <StepCard text={canh.cfg.chuTrenManHinh ?? ''} vao={6} ra={s2 - 8} />
+      </AbsoluteFill>
+    );
+  }
+
+  return (
+    <AbsoluteFill>
+      <Shot from={0} to={s2} first name="soi tem + màng co">
+        <Camera scale={1.02 + prog(f, 0, s2) * 0.04} oy={880}>
+          <Camera scale={1.25} blur={14}>
+            <Kitchen />
+          </Camera>
+          <AbsoluteFill style={{background: 'rgba(0,0,0,0.3)'}} />
+          <div style={{position: 'absolute', left: LEFT, top: TOP}}>
+            <Cylinder width={CW} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
+          </div>
+          {f >= 6 && rut < 1 && <Loupe x={lx} y={ly} r={r} zoom={zoom} holo={f * 0.014} />}
+        </Camera>
+        {f >= fTem - 2 && <CheckTag text="TEM CHỐNG GIẢ" p={tTem} ok={okTem} style={{left: 40, top: 600, transformOrigin: '0% 50%'}} />}
+        {f >= fNiem - 2 && <CheckTag text="MÀNG CO" p={tMang} ok={okMang} style={{right: 40, top: 690, transformOrigin: '100% 50%'}} />}
+        {f >= fDay + 6 && (
+          <div style={{position: 'absolute', left: 0, right: 0, top: 1010, display: 'flex', justifyContent: 'center'}}>
+            <div
+              style={{
+                transform: `scale(${interpolate(banner, [0, 1], [1.8, 1])}) rotate(-4deg)`,
+                opacity: Math.min(1, banner * 2),
+                border: `7px solid ${C.xanhSang}`,
+                background: 'rgba(0,40,25,0.9)',
+                color: C.xanhSang,
+                borderRadius: 16,
+                padding: '6px 28px',
+                fontFamily: FONT,
+                fontWeight: 900,
+                fontSize: 56,
+                letterSpacing: 2,
+              }}
+            >
+              CÒN NGUYÊN VẸN
+            </div>
+          </div>
+        )}
+        <Vignette strength={0.5} />
+      </Shot>
+
+      <Shot from={s2} name="cân trọng lượng">
+        <Camera scale={1.25} blur={16}>
+          <Kitchen />
+        </Camera>
+        <AbsoluteFill style={{background: 'rgba(8,8,8,0.5)'}} />
+        <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 50%, rgba(255,120,30,0.25) 0%, rgba(0,0,0,0) 50%)'}} />
+        {binh.map((b) => {
+          if (!b.hien) return null;
+          const h = b.w * 1.9;
+          const top = DAY_CAN - h * (376 / 380);
+          const scaleW = b.w + 70;
+          const flash = b.du ? 0 : Math.max(0, 1 - Math.abs(f - b.fNhan) / 14);
+          return (
+            <div key={b.kg} style={{position: 'absolute', left: b.cx - scaleW / 2, top: b.y, width: scaleW}}>
+              <div style={{position: 'absolute', left: (scaleW - b.w) / 2, top}}>
+                <Cylinder width={b.w} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
+              </div>
+              <div style={{position: 'absolute', left: 0, top: DAY_CAN}}>
+                <Scale width={scaleW} kg={b.reading ? b.can : null} ok={b.xong ? b.du : undefined} flash={flash} />
+              </div>
+              {/* nhãn trên đầu bình */}
+              {b.pNhan > 0.01 && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: -40,
+                    right: -40,
+                    top: top - 30,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    transform: `scale(${b.pNhan})`,
+                    transformOrigin: '50% 100%',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      padding: '6px 18px 6px 8px',
+                      borderRadius: 999,
+                      border: '4px solid #fff',
+                      background: b.du ? C.xanh : '#E53935',
+                      color: '#fff',
+                      fontFamily: FONT,
+                      fontWeight: 900,
+                      fontSize: 34,
+                      whiteSpace: 'nowrap',
+                      boxShadow: '0 10px 20px rgba(0,0,0,0.5)',
+                    }}
+                  >
+                    {b.du ? <CheckCircle size={46} /> : <XCircle size={46} />}
+                    {b.du ? 'ĐỦ 12 KG' : `THIẾU ${12 - b.kg} KG`}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {/* chú thích minh hoạ */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 60,
+            right: 60,
+            top: 1585,
+            textAlign: 'center',
+            color: '#D9DCE0',
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: 28,
+            lineHeight: 1.3,
+            opacity: minhHoa,
+            textShadow: '0 2px 8px rgba(0,0,0,0.8)',
+          }}
+        >
+          *Hình minh hoạ: bình thiếu gas bên ngoài vẫn giống bình đủ,
+          <br />
+          hãy <span style={{color: C.cam, fontWeight: 800}}>CÂN</span> để kiểm tra trọng lượng.
+        </div>
+        <Vignette strength={0.45} />
+      </Shot>
+
+      <StepCard text={canh.cfg.chuTrenManHinh ?? ''} vao={6} ra={s2 - 8} />
+      {f >= s2 && f < fTrong + 16 && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 420, display: 'flex', justifyContent: 'center'}}>
+          <Pill size={40} bg="rgba(20,20,20,0.92)" style={{border: `3px solid ${C.cam}`, transform: `scale(${pop(f, s2 + 4, 12, 200)})`}}>
+            CÂN THỬ TRỌNG LƯỢNG GAS
+          </Pill>
+        </div>
+      )}
+
+      <Ambience name="bep" dur={canh.duration + 6} volume={0.28} />
+      <Sfx at={6} name="pop" volume={0.3} />
+      <Sfx at={8} name="whoosh" volume={0.25} />
+      <Sfx at={fTem - 2} name="pop" volume={0.4} />
+      <Sfx at={fNiem - 2} name="pop" volume={0.4} />
+      <Sfx at={fDay - 2} name="tick" volume={0.4} />
+      <Sfx at={fDay + 3} name="tick" volume={0.4} />
+      <Sfx at={fDay + 6} name="stamp" volume={0.45} />
+      <Sfx at={s2 - 4} name="whoosh" volume={0.3} />
+      {[0, 1, 2, 3].map((i) => (
+        <Sfx key={i} at={fTrong - 2 + i * 5} name="tick" volume={0.25} />
+      ))}
+      <Sfx at={fTrong + 20} name="ting" volume={0.35} />
+      <Sfx at={fThieu - 12} name="whoosh" volume={0.35} />
+      <Sfx at={f10 - 2} name="pop" volume={0.45} />
+      <Sfx at={f11 - 2} name="pop" volume={0.45} />
+    </AbsoluteFill>
+  );
+};

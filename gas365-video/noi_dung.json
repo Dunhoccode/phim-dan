@@ -3,74 +3,106 @@
     "FILE NÀY LÀ NƠI SỬA NỘI DUNG VIDEO. Sửa xong chạy: npm run tat-ca",
     "loiThoai: câu lồng tiếng, cũng là phụ đề. Bọc chữ trong *dấu sao* để tô CAM, trong ~dấu ngã~ để tô XANH.",
     "chuTrenManHinh: chữ trên thẻ trắng, dạng 'BƯỚC x: TIÊU ĐỀ' (phần trước dấu hai chấm là nhãn cam).",
+    "loai: kiểu cảnh (hook, san_pham, nha_may, phan_phoi, kiem_tra, phieu_giao_nhan, ket) – quyết định hình minh hoạ.",
     "truoc / sau: số giây trước và sau lời thoại trong cảnh. nghiGiuaCau: số giây nghỉ thêm sau mỗi dấu chấm (giữa 2 câu).",
-    "cachDoc: chữ hiện trên phụ đề -> cách giọng đọc phát âm (dùng cho số điện thoại, từ viết tắt).",
+    "cachDoc: chữ hiện trên phụ đề -> cách giọng đọc phát âm (dùng cho số, đơn vị, từ viết tắt).",
     "thoiLuongVideo: nếu tổng ngắn hơn toiThieu, phần thiếu được chia đều vào đuôi các cảnh."
   ],
   "giongDoc": "vi-VN-HoaiMyNeural",
   "tocDo": "+5%",
   "thuongHieu": {
     "ten": "GAS 365",
-    "hotline": "0926.555.365",
-    "diaChi": "Xã Mậu A, tỉnh Lào Cai",
     "slogan": "Chuỗi cửa hàng toàn quốc",
-    "khauHieuCuoi": "An toàn từ nhà máy đến bếp nhà bạn"
+    "sapCoMatTai": "XÃ MẬU A",
+    "tinh": "tỉnh Lào Cai",
+    "camKet": [
+      "AN TOÀN HƠN",
+      "CHUYÊN NGHIỆP HƠN",
+      "GIÁ TỐT HƠN"
+    ]
   },
   "cachDoc": {
-    "0926.555.365": "không chín hai sáu, năm năm năm, ba sáu năm"
+    "12kg": "mười hai ki lô gam",
+    "11kg": "mười một ki lô gam",
+    "10kg": "mười ki lô gam"
   },
   "amLuongNhacNen": 0.15,
   "hieuUngAmThanh": true,
   "thoiLuongVideo": {
-    "toiThieu": 55.6,
+    "toiThieu": 55,
     "toiDa": 60
   },
   "canh": [
     {
       "id": "canh_1",
+      "loai": "hook",
       "ten": "HOOK",
-      "tieuDeMoDau": "HÀNH TRÌNH BÌNH GAS",
-      "phuDeMoDau": "Từ nhà máy đến bếp nhà bạn",
+      "tieuDeMoDau": "QUY TRÌNH BÌNH GAS",
+      "phuDeMoDau": "Từ nhà máy đến nhà tiêu dùng",
       "soSeri": "365-2408-1256",
-      "loiThoai": "Anh chị có biết bình gas nhà mình mang *số seri riêng* không?",
+      "loiThoai": "Gia đình dùng gas đã biết bình gas nhà mình có *nguồn gốc xuất xứ* từ đâu, và có ~an toàn~ không?",
       "truoc": 0.1,
-      "sau": 0.35,
+      "sau": 0.4,
       "nghiGiuaCau": 0
     },
     {
       "id": "canh_2",
-      "ten": "NHÀ MÁY",
-      "chuTrenManHinh": "BƯỚC 1: NHÀ MÁY",
-      "loiThoai": "Bình gas được *nạp* và ~kiểm định~ tại *nhà máy*. Mỗi bình có *số seri riêng* để ~truy xuất nguồn gốc~.",
-      "truoc": 1.6,
-      "sau": 1.0,
-      "nghiGiuaCau": 0.8
+      "loai": "san_pham",
+      "ten": "SẢN PHẨM",
+      "chuTrenManHinh": "GIỚI THIỆU: VỎ BÌNH ĐẠT CHUẨN",
+      "loiThoai": "Vỏ bình gas được sản xuất theo *tiêu chuẩn Việt Nam*, có *số seri* để ~truy xuất nguồn gốc~, có *số kiểm định* để ~đảm bảo an toàn~, và trọng lượng gas đủ *12kg* theo tiêu chuẩn.",
+      "truoc": 0.5,
+      "sau": 0.6,
+      "nghiGiuaCau": 0
     },
     {
       "id": "canh_3",
-      "ten": "NHÀ PHÂN PHỐI → ĐẠI LÝ",
-      "chuTrenManHinh": "BƯỚC 2: NHÀ PHÂN PHỐI → ĐẠI LÝ",
-      "loiThoai": "Khi giao nhận, hai bên bắt buộc lập *biên bản giao nhận*, ghi rõ *số seri* từng bình, đảm bảo ~an toàn~ và ~đúng quy định~ pháp luật.",
-      "truoc": 3.4,
-      "sau": 1.0,
+      "loai": "nha_may",
+      "ten": "NHÀ MÁY",
+      "chuTrenManHinh": "BƯỚC 1: CHIẾT NẠP TẠI NHÀ MÁY",
+      "loiThoai": "Bình gas được *chiết nạp* tại nhà máy, đóng *niêm màng co* và dán ~tem chống hàng giả~.",
+      "truoc": 0.6,
+      "sau": 0.6,
       "nghiGiuaCau": 0
     },
     {
       "id": "canh_4",
-      "ten": "ĐẠI LÝ → KHÁCH HÀNG",
-      "chuTrenManHinh": "BƯỚC 3: ĐẠI LÝ → KHÁCH HÀNG",
-      "loiThoai": "Lắp đặt xong, Gas 365 kiểm tra bằng *nước xà phòng*, không sủi bọt là ~không rò rỉ~. Sau đó bàn giao *số seri vỏ bình*, hai bên cùng *ký nhận* để quý khách ~yên tâm~ sử dụng.",
-      "truoc": 2.8,
-      "sau": 1.1,
-      "nghiGiuaCau": 1.0
+      "loai": "phan_phoi",
+      "ten": "PHÂN PHỐI",
+      "chuTrenManHinh": "BƯỚC 2: ĐẠI LÝ → QUÝ KHÁCH",
+      "loiThoai": "Sau đó được phân phối qua *kênh đại lý*, chuyển đến tận tay ~quý khách~.",
+      "truoc": 0.6,
+      "sau": 0.5,
+      "nghiGiuaCau": 0
     },
     {
       "id": "canh_5",
-      "ten": "KÊU GỌI",
-      "loiThoai": "*Gas 365*, ~an toàn~ từ nhà máy đến bếp nhà bạn. Gọi ngay *0926.555.365*!",
-      "truoc": 0.6,
-      "sau": 2.9,
-      "nghiGiuaCau": 0.6
+      "loai": "kiem_tra",
+      "ten": "KIỂM TRA KHI NHẬN",
+      "chuTrenManHinh": "BƯỚC 3: KIỂM TRA KHI NHẬN GAS",
+      "loiThoai": "Khi nhận gas, quý khách nên kiểm tra *tem*, *niêm màng co* còn đầy đủ, và ~kiểm tra trọng lượng gas~, tránh mua phải bình thiếu, chỉ còn *10 hoặc 11kg*.",
+      "truoc": 0.5,
+      "sau": 0.9,
+      "nghiGiuaCau": 0
+    },
+    {
+      "id": "canh_6",
+      "loai": "phieu_giao_nhan",
+      "ten": "PHIẾU GIAO NHẬN",
+      "chuTrenManHinh": "BƯỚC 4: PHIẾU GIAO NHẬN",
+      "loiThoai": "Đồng thời, yêu cầu đại lý cung cấp *phiếu giao nhận* có *số seri* của bình gas, để ~đảm bảo quyền lợi~ cho chính mình.",
+      "truoc": 0.5,
+      "sau": 0.7,
+      "nghiGiuaCau": 0
+    },
+    {
+      "id": "canh_7",
+      "loai": "ket",
+      "ten": "SẮP CÓ MẶT",
+      "loiThoai": "*Gas 365* sắp có mặt tại *xã Mậu A*. ~An toàn hơn~, ~chuyên nghiệp hơn~, ~giá tốt hơn~!",
+      "truoc": 0.5,
+      "sau": 2.2,
+      "nghiGiuaCau": 0.3
     }
   ]
 }

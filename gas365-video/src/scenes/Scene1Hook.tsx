@@ -2,39 +2,81 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {EASE_IO, pop, prog, wobble} from '../anim';
 import {Cylinder} from '../art/Cylinder';
+import {Kitchen} from '../art/Kitchen';
 import {C, FONT} from '../theme';
 import type {Canh} from '../timeline';
-import {ClipBg, DarkBg, Grid, Pill, Sfx, Sparks, Vignette} from './shared';
+import {IconFactory, IconHouse, IconShield} from '../ui/Icons';
+import {Camera, ClipBg, Leader, Pill, Sfx, Vignette} from './shared';
+
+/* Hình bình trong cảnh (toạ độ màn hình) */
+const CW = 470;
+const K = CW / 200;
+const LEFT = 540 - CW / 2;
+const TOP = 600;
+const P = (ux: number, uy: number) => ({x: LEFT + ux * K, y: TOP + (uy + 40) * K});
+
+const Badge: React.FC<{text: string; bg: string; icon: React.ReactNode; p: number; style: React.CSSProperties; f: number}> = ({
+  text,
+  bg,
+  icon,
+  p,
+  style,
+  f,
+}) => (
+  <div
+    style={{
+      position: 'absolute',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 14,
+      padding: '12px 30px 12px 16px',
+      background: bg,
+      border: '5px solid #fff',
+      borderRadius: 999,
+      color: '#fff',
+      fontFamily: FONT,
+      fontWeight: 900,
+      fontSize: 46,
+      whiteSpace: 'nowrap',
+      boxShadow: '0 14px 30px rgba(0,0,0,0.5)',
+      transform: `scale(${p}) rotate(${(1 - p) * -10 + Math.sin(f * 0.12) * 1.2}deg)`,
+      opacity: Math.min(1, p * 2),
+      ...style,
+    }}
+  >
+    {icon}
+    {text}
+  </div>
+);
 
 /**
- * CẢNH 1 – HOOK: cận cảnh bình gas, zoom vào dãy số seri đang sáng lên.
+ * CẢNH 1 – HOOK: "Bình gas nhà mình từ đâu tới, có an toàn không?"
+ * Zoom ra từ tấm số seri, 2 câu hỏi NGUỒN GỐC? / AN TOÀN? và hành trình NHÀ MÁY ? NHÀ BẠN.
  */
 export const Scene1Hook: React.FC<{canh: Canh}> = ({canh}) => {
   const f = useCurrentFrame();
   const serial = canh.cfg.soSeri ?? '365-2408-1256';
-  const fSoSeri = canh.cue('số seri', 1.9);
-  const fKhong = canh.cue('không', 2.8);
+  const fNguon = canh.cue('nguồn gốc', 2.2);
+  const fDau = canh.cue('từ đâu', 3.1);
+  const fAn = canh.cue('an toàn', 4.0);
+  const fKhong = canh.cue('không', 4.4);
 
-  // camera zoom vào tấm seri
-  const z = prog(f, 0, 40, EASE_IO);
-  const W = 560; // bề rộng bình
-  const top = 560;
-  const k = W / 200; // px / đơn vị svg
-  const plateY = top + (95 + 40) * k; // tâm tấm seri trên màn hình (trước zoom)
-  const targetY = 840;
-  const scale = interpolate(z, [0, 1], [1.02, 2.25]) + f * 0.0012;
-  const dy = (targetY - plateY) * z;
+  // camera: lúc đầu sát tấm seri rồi lùi ra thấy cả bình
+  const plate = P(100, 95);
+  const z = prog(f, 0, 34, EASE_IO);
+  const scale = interpolate(z, [0, 1], [2.2, 1]) + prog(f, 34, canh.duration - 34, (t) => t) * 0.05;
+  const reveal = prog(f, fNguon - 4, 26);
+  const scan = f >= fNguon - 6 && f <= fNguon + 26 ? ((f - (fNguon - 6)) / 16) % 1 : -1;
+  const sweep = prog(f, 4, 22);
 
-  const reveal = prog(f, 26, Math.max(10, fSoSeri - 26 + 10));
-  const scan = f >= 22 && f <= fSoSeri + 12 ? ((f - 22) / 26) % 1 : -1;
-  const sweep = prog(f, 0, 18);
-
-  // HUD khung ngắm
-  const hud = pop(f, 38, 13, 200);
-  const halfW = Math.min(500, 108 * k * 2.25 * 0.5 + 30);
-  const halfH = 18 * k * 2.25 * 0.5 + 30;
+  const bNguon = pop(f, fNguon - 2, 11, 200);
+  const bAn = pop(f, fAn - 2, 11, 200);
   const q = pop(f, fKhong - 4, 9, 220);
   const titleP = pop(f, -3, 14, 220);
+  const route = pop(f, 30, 14, 170);
+  const hoi = pop(f, fDau - 3, 8, 240);
+
+  const handwheel = P(122, 29);
 
   return (
     <AbsoluteFill>
@@ -42,31 +84,15 @@ export const Scene1Hook: React.FC<{canh: Canh}> = ({canh}) => {
         <ClipBg src={canh.clip} />
       ) : (
         <>
-          <DarkBg glow="rgba(255,107,0,0.35)" y={44} />
-          <Grid opacity={0.05} />
-          <Sparks n={30} seed={3} opacity={0.55} />
-          <AbsoluteFill
-            style={{
-              transformOrigin: `540px ${plateY}px`,
-              transform: `translateY(${dy}px) scale(${scale}) rotate(${(1 - z) * -4 + wobble(f, 1, 0.4)}deg)`,
-            }}
-          >
-            {/* quầng sáng sau bình */}
-            <div
-              style={{
-                position: 'absolute',
-                left: 540 - 420,
-                top: top + 80,
-                width: 840,
-                height: 840,
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(255,120,30,0.45) 0%, rgba(255,107,0,0) 65%)',
-              }}
-            />
-            <div style={{position: 'absolute', left: 540 - W / 2, top}}>
-              <Cylinder width={W} serial={serial} glow={reveal} reveal={reveal} scan={scan} />
+          <Camera scale={1.22} blur={12}>
+            <Kitchen />
+          </Camera>
+          <AbsoluteFill style={{background: 'rgba(12,10,9,0.55)'}} />
+          <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 54%, rgba(255,120,30,0.42) 0%, rgba(255,107,0,0) 42%)'}} />
+          <Camera scale={scale} ox={plate.x} oy={plate.y} rotate={(1 - z) * -4 + wobble(f, 1, 0.4)}>
+            <div style={{position: 'absolute', left: LEFT, top: TOP}}>
+              <Cylinder width={CW} serial={serial} glow={reveal} reveal={reveal} scan={scan} kiemDinh />
             </div>
-            {/* vệt sáng quét ngang lúc mở đầu */}
             <div
               style={{
                 position: 'absolute',
@@ -79,57 +105,48 @@ export const Scene1Hook: React.FC<{canh: Canh}> = ({canh}) => {
                 opacity: 1 - sweep * 0.6,
               }}
             />
-          </AbsoluteFill>
+          </Camera>
         </>
       )}
-      <Vignette strength={0.7} />
+      <Vignette strength={0.65} />
 
-      {/* Khung ngắm HUD quanh số seri */}
-      {f >= 38 && (
-        <div
-          style={{
-            position: 'absolute',
-            left: 540 - halfW,
-            top: targetY - halfH,
-            width: halfW * 2,
-            height: halfH * 2,
-            transform: `scale(${interpolate(hud, [0, 1], [1.35, 1])})`,
-            opacity: Math.min(1, hud * 1.5),
-          }}
-        >
-          {[
-            {left: 0, top: 0, r: 0},
-            {right: 0, top: 0, r: 90},
-            {right: 0, bottom: 0, r: 180},
-            {left: 0, bottom: 0, r: 270},
-          ].map((c, i) => (
-            <svg key={i} width={70} height={70} viewBox="0 0 70 70" style={{position: 'absolute', ...c, transform: `rotate(${c.r}deg)`}}>
-              <path d="M6 64 V6 H64" stroke={C.cam} strokeWidth={10} fill="none" strokeLinecap="round" />
-            </svg>
-          ))}
-          <div style={{position: 'absolute', left: 0, right: 0, top: -74, display: 'flex', justifyContent: 'center'}}>
-            <Pill size={32} bg={C.cam}>
-              <svg width={34} height={26} viewBox="0 0 34 26">
-                <rect x={2} y={2} width={30} height={22} rx={4} fill="none" stroke="#fff" strokeWidth={3} />
-                <path d="M8 9 H18 M8 15 H26 M8 20 H22" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" />
-              </svg>
-              SỐ SERI RIÊNG
-            </Pill>
-          </div>
-        </div>
+      {/* Câu hỏi 1: nguồn gốc (chỉ vào số seri) */}
+      <Leader x1={300} y1={1012} x2={P(46, 95).x} y2={plate.y} p={prog(f, fNguon + 2, 10)} color={C.cam} />
+      {f >= fNguon - 2 && (
+        <Badge
+          f={f}
+          p={bNguon}
+          text="NGUỒN GỐC?"
+          bg={C.cam}
+          icon={<IconFactory size={56} />}
+          style={{left: 40, top: 980, transformOrigin: '80% 0%'}}
+        />
       )}
 
-      {/* dấu hỏi */}
+      {/* Câu hỏi 2: an toàn (chỉ vào van) */}
+      <Leader x1={800} y1={690} x2={handwheel.x} y2={handwheel.y} p={prog(f, fAn + 2, 10)} color={C.xanhSang} />
+      {f >= fAn - 2 && (
+        <Badge
+          f={f}
+          p={bAn}
+          text="AN TOÀN?"
+          bg={C.xanh}
+          icon={<IconShield size={58} check={false} color={C.xanhToi} />}
+          style={{right: 40, top: 650, transformOrigin: '20% 100%'}}
+        />
+      )}
+
+      {/* dấu hỏi lớn */}
       {f >= fKhong - 4 && (
         <div
           style={{
             position: 'absolute',
-            right: 80,
-            top: targetY + halfH + 30,
+            right: 70,
+            top: 850,
             width: 150,
             height: 150,
             borderRadius: '50%',
-            background: C.cam,
+            background: '#E53935',
             border: '8px solid #fff',
             boxShadow: '0 12px 30px rgba(0,0,0,0.5)',
             color: '#fff',
@@ -144,6 +161,68 @@ export const Scene1Hook: React.FC<{canh: Canh}> = ({canh}) => {
           ?
         </div>
       )}
+
+      {/* Hành trình: NHÀ MÁY - - ? - - NHÀ BẠN */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 60,
+          right: 60,
+          top: 1490,
+          height: 180,
+          opacity: Math.min(1, route * 2),
+          transform: `translateY(${(1 - route) * 60}px)`,
+          fontFamily: FONT,
+        }}
+      >
+        <svg width={960} height={140} viewBox="0 0 960 140" style={{position: 'absolute', left: 0, top: 0}}>
+          <line x1={150} y1={70} x2={810} y2={70} stroke="#fff" strokeOpacity={0.75} strokeWidth={8} strokeDasharray="22 18" strokeDashoffset={-f * 2.2} strokeLinecap="round" />
+        </svg>
+        {[
+          {x: 0, label: 'NHÀ MÁY', icon: <IconFactory size={120} color="#fff" />},
+          {x: 820, label: 'NHÀ BẠN', icon: <IconHouse size={120} color={C.cam} />},
+        ].map((n) => (
+          <div key={n.label} style={{position: 'absolute', left: n.x, top: 0, width: 140, textAlign: 'center'}}>
+            <div style={{display: 'flex', justifyContent: 'center', filter: 'drop-shadow(0 8px 14px rgba(0,0,0,0.6))'}}>{n.icon}</div>
+            <div
+              style={{
+                marginTop: 8,
+                marginLeft: -40,
+                marginRight: -40,
+                color: '#fff',
+                fontWeight: 800,
+                fontSize: 30,
+                whiteSpace: 'nowrap',
+                WebkitTextStroke: '6px #111',
+                paintOrder: 'stroke fill',
+              }}
+            >
+              {n.label}
+            </div>
+          </div>
+        ))}
+        <div
+          style={{
+            position: 'absolute',
+            left: 480 - 44,
+            top: 70 - 44,
+            width: 88,
+            height: 88,
+            borderRadius: '50%',
+            background: C.cam,
+            border: '6px solid #fff',
+            color: '#fff',
+            fontWeight: 900,
+            fontSize: 60,
+            lineHeight: '76px',
+            textAlign: 'center',
+            boxShadow: '0 10px 20px rgba(0,0,0,0.5)',
+            transform: `scale(${(0.8 + 0.2 * Math.min(1, route)) * (1 + 0.35 * Math.sin(Math.min(1, hoi) * Math.PI))})`,
+          }}
+        >
+          ?
+        </div>
+      </div>
 
       {/* Tiêu đề mở đầu */}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 24%, rgba(0,0,0,0) 34%)'}} />
@@ -176,20 +255,21 @@ export const Scene1Hook: React.FC<{canh: Canh}> = ({canh}) => {
             textShadow: '0 10px 24px rgba(0,0,0,0.6)',
           }}
         >
-          {(canh.cfg.tieuDeMoDau ?? 'HÀNH TRÌNH BÌNH GAS').toUpperCase()}
+          {(canh.cfg.tieuDeMoDau ?? 'QUY TRÌNH BÌNH GAS').toUpperCase()}
         </div>
         {canh.cfg.phuDeMoDau && (
-          <Pill size={28} bg="rgba(20,20,20,0.9)" style={{border: '2px solid #3a3a3a'}}>
+          <Pill size={32} bg="rgba(20,20,20,0.9)" style={{border: `3px solid ${C.cam}`}}>
             {canh.cfg.phuDeMoDau}
           </Pill>
         )}
       </div>
 
       <Sfx at={0} name="whoosh" volume={0.55} />
-      <Sfx at={30} name="tick" volume={0.35} />
-      <Sfx at={36} name="tick" volume={0.35} />
-      <Sfx at={40} name="ting" volume={0.35} />
-      <Sfx at={fKhong - 4} name="pop" volume={0.5} />
+      <Sfx at={30} name="pop" volume={0.3} />
+      <Sfx at={fNguon - 2} name="pop" volume={0.45} />
+      <Sfx at={fNguon + 4} name="tick" volume={0.3} />
+      <Sfx at={fAn - 2} name="pop" volume={0.45} />
+      <Sfx at={fKhong - 4} name="ting" volume={0.4} />
     </AbsoluteFill>
   );
 };

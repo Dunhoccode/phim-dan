@@ -185,3 +185,119 @@ export const Pill: React.FC<{children: React.ReactNode; bg?: string; color?: str
     {children}
   </div>
 );
+
+const ngauNhien = (i: number, k: number) => {
+  const x = Math.sin((i + 1) * 78.233 + k * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/** Pháo giấy rơi */
+export const Confetti: React.FC<{n?: number}> = ({n = 70}) => {
+  const f = useCurrentFrame();
+  const colors = [C.cam, C.xanhSang, '#fff', '#FFC23D', C.xanh];
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {new Array(n).fill(0).map((_, i) => {
+        const r = (k: number) => ngauNhien(i, k);
+        const speed = 3 + r(1) * 4;
+        const y = -60 + ((f * speed + r(2) * 2000) % 2050);
+        const x = r(3) * 1080 + Math.sin(f * 0.05 + i) * 30;
+        const rot = f * (4 + r(4) * 8) + r(5) * 360;
+        return (
+          <div
+            key={i}
+            style={{
+              position: 'absolute',
+              left: x,
+              top: y,
+              width: 12 + r(6) * 10,
+              height: 22 + r(7) * 12,
+              background: colors[i % colors.length],
+              borderRadius: 3,
+              transform: `rotate(${rot}deg) scaleX(${Math.cos(f * 0.2 + i)})`,
+              opacity: 0.85,
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** Tim bay lên */
+export const Hearts: React.FC<{start: number; x?: number; y?: number}> = ({start, x = 470, y = 760}) => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {new Array(7).fill(0).map((_, i) => {
+        const t = (f - start - i * 5) / 45;
+        if (t < 0 || t > 1) return null;
+        return (
+          <svg
+            key={i}
+            width={60}
+            height={56}
+            viewBox="0 0 60 56"
+            style={{
+              position: 'absolute',
+              left: x + Math.sin(i * 2.1) * 150 + Math.sin(t * 6 + i) * 20,
+              top: y - t * 360,
+              opacity: 1 - t,
+              transform: `scale(${0.6 + ngauNhien(i, 4) * 0.8})`,
+            }}
+          >
+            <path d="M30 54 C8 38 0 26 0 16 C0 6 8 0 16 0 C23 0 28 4 30 9 C32 4 37 0 44 0 C52 0 60 6 60 16 C60 26 52 38 30 54 Z" fill={i % 2 ? C.cam : '#FF4D6D'} />
+          </svg>
+        );
+      })}
+    </>
+  );
+};
+
+/** Đường chỉ dẫn từ nhãn tới chi tiết (vẽ dần theo p), có chấm tròn ở đầu chi tiết */
+export const Leader: React.FC<{x1: number; y1: number; x2: number; y2: number; p: number; color?: string; width?: number}> = ({
+  x1,
+  y1,
+  x2,
+  y2,
+  p,
+  color = C.cam,
+  width = 5,
+}) => {
+  if (p <= 0) return null;
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none', overflow: 'visible'}}>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#111" strokeOpacity={0.55} strokeWidth={width + 5} strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - p)} />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - p)} />
+      {p >= 0.98 && (
+        <>
+          <circle cx={x2} cy={y2} r={13} fill="#fff" />
+          <circle cx={x2} cy={y2} r={8} fill={color} />
+        </>
+      )}
+    </svg>
+  );
+};
+
+/** Vòng sáng lan toả (nhấn mạnh 1 điểm) */
+export const Ping: React.FC<{x: number; y: number; at: number; color?: string; r?: number}> = ({x, y, at, color = C.xanhSang, r = 90}) => {
+  const f = useCurrentFrame();
+  const t = (f - at) / 22;
+  if (t < 0 || t > 1) return null;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x - r * t,
+        top: y - r * t,
+        width: r * 2 * t,
+        height: r * 2 * t,
+        borderRadius: '50%',
+        border: `6px solid ${color}`,
+        opacity: 1 - t,
+        pointerEvents: 'none',
+      }}
+    />
+  );
+};
