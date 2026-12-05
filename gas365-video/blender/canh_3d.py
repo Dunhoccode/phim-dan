@@ -80,6 +80,7 @@ def canh_san_pham(vl):
         tam = (0, 0, 0.45)
         D.dat_camera(cam, D.quy_dao(tam, lerp(2.85, 2.55, t), lerp(-16, -3, t), lerp(9, 7, t)), tam, lay_net=(0, -0.15, 0.45), dich=(0.152, 0))
 
+    D.den_chi_chieu_vat()
     neo = {k: (lambda k=k: b.diem(k)) for k in ('seri_phai', 'seri_giua', 'kd', 'kd_phai', 'dai_giua', 'dai_phai', 'dinh', 'trai', 'phai', 'van')}
     neo.update({k: (lambda k=k: can.diem(k)) for k in ('lcd_tt', 'lcd_tp', 'lcd_dt', 'lcd_dp', 'lcd', 'can_day')})
     return dict(N=N, dat=dat, neo=neo, cam=cam)
@@ -148,6 +149,7 @@ def canh_can(vl):
         b = D.dung_binh(f'b{kg}', vl, (x, 0, c.mat_can), s, math.radians(xoay))
         don_vi.append((kg, x, c, b))
     cam = D.tao_camera(lens=50, fstop=5.6)
+    D.den_chi_chieu_vat()
     N = 25
 
     def dat(k):
@@ -241,7 +243,7 @@ def chay(ten, anh, args, moc_ma):
             tep = os.path.join(thu_muc, f'anh.png')
         else:
             tep = os.path.join(thu_muc, f'khung_{k:04d}.png')
-        if not args.xem and not args.lai and os.path.exists(tep) and os.path.getmtime(tep) > moc_ma:
+        if not args.xem and not args.lai and os.path.exists(tep) and (args.tiep or os.path.getmtime(tep) > moc_ma):
             continue
         t = time.time()
         sc.render.filepath = tep
@@ -287,6 +289,7 @@ def main():
     ap.add_argument('--mau', type=int, default=0, help='số mẫu Cycles')
     ap.add_argument('--ti-le', type=int, default=0, help='phần trăm độ phân giải')
     ap.add_argument('--lai', action='store_true', help='render lại cả khung đã có')
+    ap.add_argument('--tiep', action='store_true', help='giữ mọi khung đã render (kể cả khi đã sửa mã), chỉ render khung còn thiếu')
     ap.add_argument('--luu-blend', action='store_true', help='lưu file .blend để mở bằng Blender')
     args = ap.parse_args(sys.argv[1:])
     ds = args.canh or list(CANH)

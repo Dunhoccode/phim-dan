@@ -701,6 +701,18 @@ def dung_studio(vl, nen=True, cuong_do=1.0, tam_den=(0, 0, 0.32)):
     return ds
 
 
+def den_chi_chieu_vat(ten_den=('vien_cam', 'vien_xanh')):
+    """đèn viền chỉ chiếu lên bình/cân, không chiếu lên phông -> sàn bóng không còn vệt đèn chói"""
+    nhom = bpy.data.collections.new('nhan_den_vien')
+    for ob in bpy.context.scene.objects:
+        if ob.type == 'MESH' and ob.name != 'phong' and not ob.name.startswith('bokeh'):
+            nhom.objects.link(ob)
+    for t in ten_den:
+        o = bpy.data.objects.get(t)
+        if o is not None:
+            o.light_linking.receiver_collection = nhom
+
+
 # ================================================================== camera
 def tao_camera(lens=70, fstop=2.8):
     cd = bpy.data.cameras.new('camera')
