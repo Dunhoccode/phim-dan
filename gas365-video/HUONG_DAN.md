@@ -65,20 +65,35 @@ Sửa xong chạy **`npm run tat-ca`** là có video mới (khoảng 2–3 phút
 
 Không có thì video dùng minh hoạ động và hiệu ứng âm thanh nhẹ (tiếng máy, tiếng dế, tiếng đồng hồ – không phải nhạc).
 
-## Cảnh 3D bằng Blender (thử nghiệm)
+## Cảnh 3D bằng Blender
 
-`blender/binh_gas_3d.py` dựng bình gas 3D bằng code (vỏ, quai có lỗ tay cầm, van đồng, màng co in "GAS 365",
-tem chống giả hologram, số seri, dải "ĐÃ KIỂM ĐỊNH", số kiểm định, nhãn LPG 12 KG) và render bằng Cycles.
+Các cảnh có bình gas dùng hình 3D render bằng Blender (Cycles), phần còn lại (nhà máy, xe tải, nhân vật) vẫn là hình vẽ.
+
+| Cảnh 3D | Dùng ở | Nội dung |
+|---|---|---|
+| `hook` | Cảnh 1 | máy quay lùi ra từ tấm số seri thấy cả bình |
+| `san_pham` | Cảnh 2 | bình xoay ra mặt trước trên cân điện tử |
+| `mang_co` | Cảnh 3 (cận cổ bình) | màng co thả xuống, co ôm van; tem chống giả bật lên |
+| `nhan_hang` | Cảnh 5 (kính lúp) | ảnh tĩnh phóng 2x để kính lúp soi tem + màng co |
+| `can` | Cảnh 5 (cân) | bình 12kg trên cân, bình 10kg / 11kg (nhỏ hơn) trượt vào |
+| `ket` | Cảnh 7 | bình nền trong suốt cho màn kết |
 
 ```bash
-pip install bpy pillow                                  # Blender dạng gói Python (~400 MB)
-python3 blender/binh_gas_3d.py --thu 45 --ti-le 50      # xem nhanh 1 khung
-python3 blender/binh_gas_3d.py --mau 24                 # cả clip 3 giây -> out/blender/binh_xoay.mp4
-python3 blender/binh_gas_3d.py --luu-blend              # lưu thêm .blend để mở bằng Blender
+pip install bpy pillow                          # Blender dạng gói Python (~400 MB)
+python3 blender/canh_3d.py --xem                # xem nhanh bố cục mọi cảnh -> out/blender/xem/ (~30 giây)
+python3 blender/canh_3d.py                      # render tất cả -> public/3d/ (~1,5–2 giờ trên CPU 4 nhân)
+python3 blender/canh_3d.py can --lai            # render lại riêng 1 cảnh
+python3 blender/canh_3d.py --chi-neo            # chỉ tính lại điểm neo (vài giây)
+npm run render                                  # xuất video, tự dùng các cảnh 3D có trong public/3d/
 ```
 
-Máy không có card đồ hoạ nên render bằng CPU: ~30 giây/khung ở 1080×1920 (3 giây video ≈ 45–50 phút).
-Số seri lấy từ `soSeri` trong `noi_dung.json`.
+- **Không cần render 3D lại khi sửa lời thoại.** Clip 3D chỉ chứa đoạn có chuyển động; Remotion tự kéo/giữ đoạn đó
+  theo mốc giọng đọc (vd. màng co rơi đúng lúc đọc "niêm màng co", tem bật lên khi đọc "tem chống") rồi giữ khung cuối.
+- Chữ, số trên màn hình cân, nhãn THIẾU/ĐỦ, đường chỉ dẫn do Remotion vẽ đè, bám theo các điểm neo trong `public/3d/<ten>.json`.
+- Tắt 3D, quay về toàn bộ hình vẽ: đặt `"dung3D": false` trong `noi_dung.json`. Cảnh nào thiếu file 3D cũng tự dùng hình vẽ.
+- Số seri lấy từ `soSeri` trong `noi_dung.json` (sửa số seri thì render lại `hook san_pham mang_co nhan_hang can ket`).
+- Mã nguồn: `blender/dung_binh.py` (dựng bình, cân, phông, đèn, camera), `blender/canh_3d.py` (từng cảnh, góc máy, chuyển động).
+  Thêm `--luu-blend` để lưu file `.blend` mở bằng phần mềm Blender.
 
 ## Sửa sâu hơn (hình ảnh)
 
@@ -87,6 +102,7 @@ Số seri lấy từ `soSeri` trong `noi_dung.json`.
 | `src/theme.ts` | Bảng màu (cam #FF6B00, xanh #00A86B, nền #111) |
 | `src/scenes/Scene1Hook.tsx` … `Scene7End.tsx` | 7 cảnh (hook, sản phẩm, nhà máy, phân phối, kiểm tra, phiếu giao nhận, kết) |
 | `src/Video.tsx` | Ghép cảnh theo `loai`, mốc "ĐỘ AN TOÀN", chip "BƯỚC x/4" |
+| `src/ba_d.tsx` | Ghép clip 3D: đổi khung theo giọng đọc, điểm neo, số trên cân 3D |
 | `src/art/` | Bình gas (màng co, tem chống giả, số kiểm định `SO_KIEM_DINH` trong `Cylinder.tsx`), cân, nhân viên Mai, xe tải, bếp, nhà máy, đường |
 | `src/ui/Overlay.tsx` | Phụ đề, thẻ "BƯỚC", chip GAS 365, đồng hồ "ĐỘ AN TOÀN" |
 | `scripts/tao_hieu_ung.sh` | Tạo lại các hiệu ứng âm thanh (cần ffmpeg) |

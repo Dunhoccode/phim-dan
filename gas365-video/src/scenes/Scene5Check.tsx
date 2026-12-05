@@ -1,11 +1,12 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {EASE_IO, pop, prog} from '../anim';
 import {Cylinder} from '../art/Cylinder';
 import {Kitchen} from '../art/Kitchen';
 import {Scale} from '../art/Scale';
 import {C, FONT} from '../theme';
 import type {Canh} from '../timeline';
+import {Clip3D, doiKhung, LCD3D, neo, shot3D} from '../ba_d';
 import {CheckCircle} from '../ui/common';
 import {IconLoupe, XCircle} from '../ui/Icons';
 import {StepCard} from '../ui/Overlay';
@@ -18,13 +19,17 @@ const LEFT = 160;
 const TOP = 557;
 const P = (ux: number, uy: number) => ({x: LEFT + ux * K, y: TOP + (uy + 40) * K});
 
-/** Kính lúp phóng to một vùng của bình */
-const Loupe: React.FC<{x: number; y: number; r: number; zoom: number; holo: number}> = ({x, y, r, zoom, holo}) => (
+/** Kính lúp phóng to một vùng của bình (anh: ảnh 3D toàn khung 1080x1920 thay cho hình vẽ) */
+const Loupe: React.FC<{x: number; y: number; r: number; zoom: number; holo: number; anh?: string}> = ({x, y, r, zoom, holo, anh}) => (
   <div style={{position: 'absolute', left: x - r, top: y - r, width: r * 2, height: r * 2}}>
     <div style={{position: 'absolute', inset: 0, borderRadius: '50%', overflow: 'hidden', background: '#2a1a14'}}>
-      <div style={{position: 'absolute', left: (LEFT - x) * zoom + r, top: (TOP - y) * zoom + r}}>
-        <Cylinder width={CW * zoom} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={holo} />
-      </div>
+      {anh ? (
+        <Img src={staticFile(anh)} style={{position: 'absolute', left: -x * zoom + r, top: -y * zoom + r, width: 1080 * zoom, height: 1920 * zoom, maxWidth: 'none'}} />
+      ) : (
+        <div style={{position: 'absolute', left: (LEFT - x) * zoom + r, top: (TOP - y) * zoom + r}}>
+          <Cylinder width={CW * zoom} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={holo} />
+        </div>
+      )}
       <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,0.28), rgba(255,255,255,0) 45%)'}} />
     </div>
     <div style={{position: 'absolute', inset: -14, borderRadius: '50%', border: '16px solid #2B3038', boxShadow: '0 16px 30px rgba(0,0,0,0.55), inset 0 0 0 4px #5C636D'}} />
@@ -87,6 +92,30 @@ const BINH = [
   {kg: 12, w: 272, cx: 862, du: true},
 ];
 
+/** nhãn THIẾU x KG / ĐỦ 12 KG trên đầu bình */
+const NhanCan: React.FC<{du: boolean; kg: number}> = ({du, kg}) => (
+  <div
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      padding: '6px 18px 6px 8px',
+      borderRadius: 999,
+      border: '4px solid #fff',
+      background: du ? C.xanh : '#E53935',
+      color: '#fff',
+      fontFamily: FONT,
+      fontWeight: 900,
+      fontSize: 34,
+      whiteSpace: 'nowrap',
+      boxShadow: '0 10px 20px rgba(0,0,0,0.5)',
+    }}
+  >
+    {du ? <CheckCircle size={46} /> : <XCircle size={46} />}
+    {du ? 'ĐỦ 12 KG' : `THIẾU ${12 - kg} KG`}
+  </div>
+);
+
 /**
  * CẢNH 5 – BƯỚC 3: khi nhận gas kiểm tra tem, màng co và trọng lượng (tránh bình thiếu 10–11kg).
  */
@@ -103,8 +132,10 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
   const s2 = fKiem2 - 8;
 
   /* ---- shot 1: kính lúp soi tem + màng co ---- */
-  const tem = P(100, 47);
-  const film = P(90, 27);
+  const s3a = canh.clip ? null : shot3D('nhan_hang');
+  const s3b = canh.clip ? null : shot3D('can');
+  const tem = s3a ? neo(s3a, 'tem') : P(100, 47);
+  const film = s3a ? neo(s3a, 'mang_in') : P(90, 27);
   const r = 150;
   const vao = prog(f, 8, 16, EASE_IO);
   const toiMang = prog(f, fNiem - 6, 12, EASE_IO);
@@ -129,6 +160,7 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
   const nhan12 = pop(f, fTrong + 20, 12, 200);
   const minhHoa = prog(f, fThieu, 14);
 
+  const k3 = s3b ? doiKhung(f, [[s2, 0], [fThieu - 12, 0], [fThieu + 12, s3b.soKhung - 1]], s3b.soKhung) : 0;
   const binh = BINH.map((b, i) => {
     const pNhan = i === 0 ? nhan10 : i === 1 ? nhan11 : nhan12;
     const fNhan = i === 0 ? f10 : f11;
@@ -153,14 +185,20 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
     <AbsoluteFill>
       <Shot from={0} to={s2} first name="soi tem + màng co">
         <Camera scale={1.02 + prog(f, 0, s2) * 0.04} oy={880}>
-          <Camera scale={1.25} blur={14}>
-            <Kitchen />
-          </Camera>
-          <AbsoluteFill style={{background: 'rgba(0,0,0,0.3)'}} />
-          <div style={{position: 'absolute', left: LEFT, top: TOP}}>
-            <Cylinder width={CW} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
-          </div>
-          {f >= 6 && rut < 1 && <Loupe x={lx} y={ly} r={r} zoom={zoom} holo={f * 0.014} />}
+          {s3a ? (
+            <Clip3D shot={s3a} />
+          ) : (
+            <>
+              <Camera scale={1.25} blur={14}>
+                <Kitchen />
+              </Camera>
+              <AbsoluteFill style={{background: 'rgba(0,0,0,0.3)'}} />
+              <div style={{position: 'absolute', left: LEFT, top: TOP}}>
+                <Cylinder width={CW} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
+              </div>
+            </>
+          )}
+          {f >= 6 && rut < 1 && <Loupe x={lx} y={ly} r={r} zoom={zoom} holo={f * 0.014} anh={s3a?.tep} />}
         </Camera>
         {f >= fTem - 2 && <CheckTag text="TEM CHỐNG GIẢ" p={tTem} ok={okTem} style={{left: 40, top: 600, transformOrigin: '0% 50%'}} />}
         {f >= fNiem - 2 && <CheckTag text="MÀNG CO" p={tMang} ok={okMang} style={{right: 40, top: 690, transformOrigin: '100% 50%'}} />}
@@ -189,6 +227,39 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
       </Shot>
 
       <Shot from={s2} name="cân trọng lượng">
+        {s3b ? (
+          <>
+            <Clip3D shot={s3b} k={k3} />
+            {binh.map((b) => {
+              if (!b.hien) return null;
+              const flash = b.du ? 0 : Math.max(0, 1 - Math.abs(f - b.fNhan) / 14);
+              const n = (ten: string) => neo(s3b, `${ten}${b.kg}`, k3);
+              const dinh = n('dinh');
+              return (
+                <React.Fragment key={b.kg}>
+                  <LCD3D tt={n('lcd_tt')} tp={n('lcd_tp')} dt={n('lcd_dt')} dp={n('lcd_dp')} kg={b.reading ? b.can : null} ok={b.xong ? b.du : undefined} flash={flash} />
+                  {b.pNhan > 0.01 && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: dinh.x - 200,
+                        width: 400,
+                        top: dinh.y - 86,
+                        display: 'flex',
+                        justifyContent: 'center',
+                        transform: `scale(${b.pNhan})`,
+                        transformOrigin: '50% 100%',
+                      }}
+                    >
+                      <NhanCan du={b.du} kg={b.kg} />
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </>
+        ) : (
+          <>
         <Camera scale={1.25} blur={16}>
           <Kitchen />
         </Camera>
@@ -222,31 +293,14 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
                     transformOrigin: '50% 100%',
                   }}
                 >
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                      padding: '6px 18px 6px 8px',
-                      borderRadius: 999,
-                      border: '4px solid #fff',
-                      background: b.du ? C.xanh : '#E53935',
-                      color: '#fff',
-                      fontFamily: FONT,
-                      fontWeight: 900,
-                      fontSize: 34,
-                      whiteSpace: 'nowrap',
-                      boxShadow: '0 10px 20px rgba(0,0,0,0.5)',
-                    }}
-                  >
-                    {b.du ? <CheckCircle size={46} /> : <XCircle size={46} />}
-                    {b.du ? 'ĐỦ 12 KG' : `THIẾU ${12 - b.kg} KG`}
-                  </div>
+                  <NhanCan du={b.du} kg={b.kg} />
                 </div>
               )}
             </div>
           );
         })}
+          </>
+        )}
         {/* chú thích minh hoạ */}
         <div
           style={{
@@ -273,7 +327,7 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
 
       <StepCard text={canh.cfg.chuTrenManHinh ?? ''} vao={6} ra={s2 - 8} />
       {f >= s2 && f < fTrong + 16 && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 420, display: 'flex', justifyContent: 'center'}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: s3b ? 340 : 420, display: 'flex', justifyContent: 'center'}}>
           <Pill size={40} bg="rgba(20,20,20,0.92)" style={{border: `3px solid ${C.cam}`, transform: `scale(${pop(f, s2 + 4, 12, 200)})`}}>
             CÂN THỬ TRỌNG LƯỢNG GAS
           </Pill>

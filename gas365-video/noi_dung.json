@@ -28,6 +28,7 @@
   },
   "amLuongNhacNen": 0.15,
   "hieuUngAmThanh": true,
+  "dung3D": true,
   "thoiLuongVideo": {
     "toiThieu": 55,
     "toiDa": 60

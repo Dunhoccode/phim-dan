@@ -20,7 +20,7 @@ const chep = (nguon, ten) => {
 };
 const docThuMuc = (d) => (fs.existsSync(d) ? fs.readdirSync(d).sort() : []);
 
-const ketQua = {nhac: null, clips: {}};
+const ketQua = {nhac: null, clips: {}, ba_d: {}};
 const fileNhac = docThuMuc(NHAC).find((f) => /\.(mp3|wav|m4a|aac|ogg)$/i.test(f));
 if (fileNhac) {
   ketQua.nhac = chep(path.join(NHAC, fileNhac), 'nhac' + path.extname(fileNhac).toLowerCase());
@@ -36,7 +36,20 @@ for (const f of docThuMuc(CLIPS)) {
 }
 if (!Object.keys(ketQua.clips).length) console.log('▶ Không có video tự quay -> dùng minh hoạ động.');
 
-const moi = JSON.stringify(ketQua, null, 1) + '\n';
+// Cảnh 3D đã render bằng Blender (public/3d/<ten>.json + .mp4/.jpg/.png)
+const BA_D = path.join(GOC, 'public', '3d');
+const dung3D = JSON.parse(fs.readFileSync(path.join(GOC, 'noi_dung.json'), 'utf8')).dung3D !== false;
+const co3D = [];
+for (const f of docThuMuc(BA_D)) {
+  if (!dung3D || !f.endsWith('.json')) continue;
+  const d = JSON.parse(fs.readFileSync(path.join(BA_D, f), 'utf8'));
+  if (!d.tep || !fs.existsSync(path.join(GOC, 'public', d.tep))) continue;
+  ketQua.ba_d[d.ten] = d;
+  co3D.push(d.ten);
+}
+console.log(co3D.length ? `◆ Cảnh 3D: ${co3D.join(', ')}` : `◆ ${dung3D ? 'Chưa có cảnh 3D (public/3d)' : 'Tắt 3D ("dung3D": false)'} -> dùng hình vẽ 2D.`);
+
+const moi = JSON.stringify(ketQua) + '\n';
 if (!fs.existsSync(FILE_JSON) || fs.readFileSync(FILE_JSON, 'utf8') !== moi) fs.writeFileSync(FILE_JSON, moi);
 
 // Kiểm tra lời thoại đã được tạo giọng đọc chưa

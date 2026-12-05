@@ -5,6 +5,7 @@ import {Cylinder} from '../art/Cylinder';
 import {Scale} from '../art/Scale';
 import {C, FONT} from '../theme';
 import type {Canh} from '../timeline';
+import {Clip3D, doiKhung, LCD3D, neo, shot3D, XY} from '../ba_d';
 import {CheckCircle} from '../ui/common';
 import {IconBarcode, IconFlagVN, IconShield, IconWeight} from '../ui/Icons';
 import {StepCard} from '../ui/Overlay';
@@ -124,14 +125,36 @@ export const Scene2Product: React.FC<{canh: Canh}> = ({canh}) => {
   const can = prog(f, fTrong - 4, Math.max(12, fKg - fTrong + 8));
   const kg = f < fTrong - 4 ? null : 12 * can;
 
-  const plateR = P(154, 95);
-  const temR = P(182, 183);
-  const sc = {x: LEFT + CW / 2 + 160, y: DAY + 92};
+  // bản 3D: bình xoay ra mặt trước (clip) xong trước chữ "tiêu chuẩn", sau đó giữ khung cuối + đẩy máy chậm
+  const s3 = canh.clip ? null : shot3D('san_pham');
+  const K3 = Math.max(30, fTieu - 6);
+  const k3 = s3 ? doiKhung(f, [[0, 0], [K3, s3.soKhung - 1]], s3.soKhung) : 0;
+  const day3 = s3 ? {s: 1 + prog(f, K3, canh.duration - K3, (t) => t) * 0.03, ox: 250, oy: 1150} : undefined;
+  const N3 = (n: string): XY => neo(s3!, n, k3, day3);
+  const giua = (a: XY, b: XY): XY => ({x: (a.x + b.x) / 2, y: (a.y + b.y) / 2});
+
+  const plateR = s3 ? N3('seri_phai') : P(154, 95);
+  const temR = s3 ? N3('dai_phai') : P(182, 183);
+  const sc = s3 ? giua(N3('lcd_tp'), N3('lcd_dp')) : {x: LEFT + CW / 2 + 160, y: DAY + 92};
+  const pSeri = s3 ? N3('seri_giua') : P(100, 95);
+  const pKd = s3 ? N3('kd') : P(100, 14);
+  const pDai = s3 ? N3('dai_giua') : P(100, 183);
+  const pCan = s3 ? N3('lcd') : {x: LEFT + CW / 2, y: sc.y};
+  const hop = s3
+    ? {left: N3('trai').x - 34, top: N3('dinh').y - 30, width: N3('phai').x - N3('trai').x + 68, height: N3('lcd_tt').y - 12 - (N3('dinh').y - 30)}
+    : {left: LEFT - 30, top: P(0, 0).y - 22, width: CW + 60, height: DAY - P(0, 0).y + 40};
+  const flash = can >= 1 ? 1 - prog(f, fKg + 8, 30) : 0;
 
   return (
     <AbsoluteFill>
       {canh.clip ? (
         <ClipBg src={canh.clip} />
+      ) : s3 ? (
+        <>
+          <Clip3D shot={s3} k={k3} day={day3} />
+          <Sparks n={14} seed={5} opacity={0.3} />
+          <LCD3D tt={N3('lcd_tt')} tp={N3('lcd_tp')} dt={N3('lcd_dt')} dp={N3('lcd_dp')} kg={kg} ok={can >= 1 ? true : undefined} flash={flash} />
+        </>
       ) : (
         <>
           <DarkBg glow="rgba(255,107,0,0.32)" x={25} y={58} />
@@ -153,7 +176,7 @@ export const Scene2Product: React.FC<{canh: Canh}> = ({canh}) => {
             <Cylinder width={CW} glow={glow} tem={tem} kiemDinh kdGlow={kdGlow} />
           </div>
           <div style={{position: 'absolute', left: LEFT - 30, top: DAY + (1 - vao) * 900}}>
-            <Scale width={CW + 60} kg={kg} ok={can >= 1 ? true : undefined} flash={can >= 1 ? 1 - prog(f, fKg + 8, 30) : 0} />
+            <Scale width={CW + 60} kg={kg} ok={can >= 1 ? true : undefined} flash={flash} />
           </div>
         </>
       )}
@@ -163,10 +186,7 @@ export const Scene2Product: React.FC<{canh: Canh}> = ({canh}) => {
         <div
           style={{
             position: 'absolute',
-            left: LEFT - 30,
-            top: P(0, 0).y - 22,
-            width: CW + 60,
-            height: DAY - P(0, 0).y + 40,
+            ...hop,
             transform: `scale(${interpolate(bracket, [0, 1], [1.25, 1])})`,
             opacity: Math.min(1, bracket * 1.5) * (1 - 0.55 * prog(f, fSeri, 12)),
           }}
@@ -217,10 +237,10 @@ export const Scene2Product: React.FC<{canh: Canh}> = ({canh}) => {
       <Leader x1={CARD_X + 6} y1={CARD_TOP[1] + CARD_H / 2} x2={plateR.x} y2={plateR.y} p={prog(f, fSeri + 4, 10)} />
       <Leader x1={CARD_X + 6} y1={CARD_TOP[2] + CARD_H / 2} x2={temR.x} y2={temR.y} p={prog(f, fKiem + 4, 10)} color={C.xanhSang} />
       <Leader x1={CARD_X + 6} y1={CARD_TOP[3] + CARD_H / 2} x2={sc.x} y2={sc.y} p={prog(f, fTrong + 4, 10)} />
-      <Ping x={P(100, 95).x} y={P(100, 95).y} at={fSeri + 2} color={C.cam} r={130} />
-      <Ping x={P(100, 14).x} y={P(100, 14).y} at={fKiem + 2} r={110} />
-      <Ping x={P(100, 183).x} y={P(100, 183).y} at={fKiem + 10} r={150} />
-      <Ping x={LEFT + CW / 2} y={sc.y} at={fKg + 2} r={170} />
+      <Ping x={pSeri.x} y={pSeri.y} at={fSeri + 2} color={C.cam} r={130} />
+      <Ping x={pKd.x} y={pKd.y} at={fKiem + 2} r={110} />
+      <Ping x={pDai.x} y={pDai.y} at={fKiem + 10} r={150} />
+      <Ping x={pCan.x} y={pCan.y} at={fKg + 2} r={170} />
 
       <SpecCard
         i={0}

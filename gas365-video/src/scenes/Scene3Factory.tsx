@@ -5,6 +5,7 @@ import {Cylinder} from '../art/Cylinder';
 import {BELT_Y, Conveyor, CYL_TOP, CYL_W, FactoryBg, FillingStation} from '../art/Factory';
 import {C, FONT} from '../theme';
 import type {Canh} from '../timeline';
+import {Clip3D, doiKhung, neo, shot3D} from '../ba_d';
 import {StepCard} from '../ui/Overlay';
 import {Ambience, Camera, ClipBg, Leader, Pill, Sfx, Shot, Vignette} from './shared';
 
@@ -68,8 +69,15 @@ export const Scene3Factory: React.FC<{canh: Canh}> = ({canh}) => {
   const holo = f * 0.014;
   const nhanMang = pop(f, fNiem + 8, 12, 200);
   const nhanTem = pop(f, fTem + 8, 12, 200);
-  const sticker = P(100, 47);
-  const film = P(78, 30);
+  // bản 3D: màng co thả xuống + co lại theo chữ "niêm màng co", tem bật lên theo chữ "tem chống"
+  const s3 = canh.clip ? null : shot3D('mang_co');
+  const k3 = s3
+    ? doiKhung(f, [[s2, 0], [fNiem - 10, 14], [fNiem + 16, 40], [fTem - 1, 40], [fTem, 41], [fTem + 12, 55]], s3.soKhung)
+    : 0;
+  const day3 = s3 ? {s: 1 + prog(f, s2, canh.duration - s2, (t) => t) * 0.05, ox: 540, oy: 900} : undefined;
+  const sticker = s3 ? neo(s3, 'tem', k3, day3) : P(100, 47);
+  const film = s3 ? neo(s3, 'mang_trai', k3, day3) : P(78, 30);
+  const vungNhiet = s3 ? neo(s3, 'mang_in', k3, day3) : null;
 
   if (canh.clip) {
     return (
@@ -127,6 +135,28 @@ export const Scene3Factory: React.FC<{canh: Canh}> = ({canh}) => {
       </Shot>
 
       <Shot from={s2} name="màng co + tem">
+        {s3 && (
+          <>
+            <Clip3D shot={s3} k={k3} day={day3} />
+            {nhiet > 0 && vungNhiet && (
+              <div
+                style={{
+                  position: 'absolute',
+                  left: vungNhiet.x - 260,
+                  top: vungNhiet.y - 200,
+                  width: 520,
+                  height: 400,
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, rgba(255,150,60,0.5) 0%, rgba(255,107,0,0) 65%)',
+                  opacity: nhiet,
+                  mixBlendMode: 'screen',
+                }}
+              />
+            )}
+            <Sparkle x={sticker.x} y={sticker.y} at={fTem + 4} f={f} />
+          </>
+        )}
+        {!s3 && (
         <Camera scale={1 + prog(f, s2, canh.duration - s2, (t) => t) * 0.06} oy={880}>
           <Camera scale={1.3} blur={14}>
             <FactoryBg />
@@ -153,18 +183,26 @@ export const Scene3Factory: React.FC<{canh: Canh}> = ({canh}) => {
           )}
           <Sparkle x={sticker.x} y={sticker.y} at={fTem + 4} f={f} />
         </Camera>
+        )}
 
-        <Leader x1={250} y1={668} x2={film.x} y2={film.y} p={prog(f, fNiem + 12, 10)} color={C.cam} />
+        <Leader x1={s3 ? 200 : 250} y1={s3 ? 662 : 668} x2={film.x} y2={film.y} p={prog(f, fNiem + 12, 10)} color={C.cam} />
         {f >= fNiem + 8 && (
-          <div style={{position: 'absolute', left: 50, top: 600, transform: `scale(${nhanMang})`, transformOrigin: '50% 100%'}}>
-            <Pill size={42} bg={C.cam} style={{border: '4px solid #fff', boxShadow: '0 10px 24px rgba(0,0,0,0.5)'}}>
+          <div style={{position: 'absolute', left: s3 ? 40 : 50, top: 600, transform: `scale(${nhanMang})`, transformOrigin: '50% 100%'}}>
+            <Pill size={s3 ? 36 : 42} bg={C.cam} style={{border: '4px solid #fff', boxShadow: '0 10px 24px rgba(0,0,0,0.5)'}}>
               NIÊM MÀNG CO
             </Pill>
           </div>
         )}
-        <Leader x1={780} y1={1010} x2={sticker.x + 70} y2={sticker.y + 20} p={prog(f, fTem + 12, 10)} color={C.xanhSang} />
+        <Leader
+          x1={780}
+          y1={s3 ? 662 : 1010}
+          x2={sticker.x + (s3 ? 50 : 70)}
+          y2={sticker.y + (s3 ? -30 : 20)}
+          p={prog(f, fTem + 12, 10)}
+          color={C.xanhSang}
+        />
         {f >= fTem + 8 && (
-          <div style={{position: 'absolute', right: 40, top: 1000, transform: `scale(${nhanTem})`, transformOrigin: '50% 0%'}}>
+          <div style={{position: 'absolute', right: 40, top: s3 ? 600 : 1000, transform: `scale(${nhanTem})`, transformOrigin: s3 ? '50% 100%' : '50% 0%'}}>
             <div
               style={{
                 display: 'flex',
@@ -177,7 +215,7 @@ export const Scene3Factory: React.FC<{canh: Canh}> = ({canh}) => {
                 color: '#fff',
                 fontFamily: FONT,
                 fontWeight: 800,
-                fontSize: 40,
+                fontSize: s3 ? 36 : 40,
                 whiteSpace: 'nowrap',
                 boxShadow: '0 10px 24px rgba(0,0,0,0.5)',
               }}

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {pop, prog} from '../anim';
 import {Cylinder} from '../art/Cylinder';
 import {Person} from '../art/Person';
@@ -8,6 +8,9 @@ import {NOI_DUNG, type Canh} from '../timeline';
 import {Logo} from '../ui/common';
 import {IconMedal, IconPin, IconShield, IconTag} from '../ui/Icons';
 import {ClipBg, Confetti, Pill, Sfx, Vignette} from './shared';
+import {shot3D} from '../ba_d';
+
+const binh3D = shot3D('ket');
 
 const viHoa = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -188,9 +191,22 @@ export const Scene7End: React.FC<{canh: Canh}> = ({canh}) => {
           <div style={{position: 'absolute', left: 10, top: 1470 + (1 - mai) * 300}}>
             <Person width={300} armR={150 + Math.sin(f * 0.35) * 16} elbowR={20} armL={8} smile="cuoi" blink={f % 100 > 94 ? 1 : 0} />
           </div>
-          <div style={{position: 'absolute', left: 790, top: 1500 + (1 - mai) * 300}}>
-            <Cylinder width={250} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
-          </div>
+          {binh3D ? (
+            <Img
+              src={staticFile(binh3D.tep)}
+              style={{
+                position: 'absolute',
+                left: 772,
+                top: 1452 + (1 - mai) * 300,
+                width: 286,
+                filter: 'drop-shadow(0 18px 26px rgba(0,0,0,0.55))',
+              }}
+            />
+          ) : (
+            <div style={{position: 'absolute', left: 790, top: 1500 + (1 - mai) * 300}}>
+              <Cylinder width={250} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
+            </div>
+          )}
         </>
       )}
 

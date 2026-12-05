@@ -5,3 +5,4 @@ public/_assets/
 out/_ban_tho.mp4
 blender/_tex/
 out/blender/
+blender/__pycache__/

@@ -5,6 +5,7 @@ import {Cylinder} from '../art/Cylinder';
 import {Kitchen} from '../art/Kitchen';
 import {C, FONT} from '../theme';
 import type {Canh} from '../timeline';
+import {Clip3D, doiKhung, KhungSang, neo, shot3D} from '../ba_d';
 import {IconFactory, IconHouse, IconShield} from '../ui/Icons';
 import {Camera, ClipBg, Leader, Pill, Sfx, Vignette} from './shared';
 
@@ -76,12 +77,23 @@ export const Scene1Hook: React.FC<{canh: Canh}> = ({canh}) => {
   const route = pop(f, 30, 14, 170);
   const hoi = pop(f, fDau - 3, 8, 240);
 
-  const handwheel = P(122, 29);
+  // bản 3D: clip lùi máy (khung 0 -> 36) rồi giữ khung cuối và đẩy máy chậm
+  const s3 = canh.clip ? null : shot3D('hook');
+  const K3 = 36;
+  const k3 = s3 ? doiKhung(f, [[0, 0], [K3, s3.soKhung - 1]], s3.soKhung) : 0;
+  const day3 = s3 ? {s: 1 + prog(f, K3, canh.duration - K3, (t) => t) * 0.05, ox: 540, oy: 1000} : undefined;
+  const handwheel = s3 ? neo(s3, 'tay_van', k3, day3) : P(122, 29);
+  const plateL = s3 ? neo(s3, 'seri_trai', k3, day3) : {x: P(46, 95).x, y: plate.y};
 
   return (
     <AbsoluteFill>
       {canh.clip ? (
         <ClipBg src={canh.clip} />
+      ) : s3 ? (
+        <>
+          <Clip3D shot={s3} k={k3} day={day3} />
+          <KhungSang goc={['seri_tt', 'seri_tp', 'seri_dt', 'seri_dp'].map((n) => neo(s3, n, k3, day3))} p={reveal * (1 - 0.5 * prog(f, fAn, 14))} quet={scan} />
+        </>
       ) : (
         <>
           <Camera scale={1.22} blur={12}>
@@ -111,7 +123,7 @@ export const Scene1Hook: React.FC<{canh: Canh}> = ({canh}) => {
       <Vignette strength={0.65} />
 
       {/* Câu hỏi 1: nguồn gốc (chỉ vào số seri) */}
-      <Leader x1={300} y1={1012} x2={P(46, 95).x} y2={plate.y} p={prog(f, fNguon + 2, 10)} color={C.cam} />
+      <Leader x1={300} y1={1012} x2={plateL.x} y2={plateL.y} p={prog(f, fNguon + 2, 10)} color={C.cam} />
       {f >= fNguon - 2 && (
         <Badge
           f={f}
