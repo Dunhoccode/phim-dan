@@ -157,32 +157,32 @@ export const Scene3Factory: React.FC<{canh: Canh}> = ({canh}) => {
           </>
         )}
         {!s3 && (
-        <Camera scale={1 + prog(f, s2, canh.duration - s2, (t) => t) * 0.06} oy={880}>
-          <Camera scale={1.3} blur={14}>
-            <FactoryBg />
+          <Camera scale={1 + prog(f, s2, canh.duration - s2, (t) => t) * 0.06} oy={880}>
+            <Camera scale={1.3} blur={14}>
+              <FactoryBg />
+            </Camera>
+            <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 46%, rgba(255,120,30,0.25) 0%, rgba(0,0,0,0.35) 60%)'}} />
+            <div style={{position: 'absolute', left: LEFT, top: TOP}}>
+              <Cylinder width={CW} kiemDinh tem={1} mangCo={mangCo} temChongGia={tem} holo={holo} />
+            </div>
+            {/* hơi nóng làm co màng */}
+            {nhiet > 0 && (
+              <div
+                style={{
+                  position: 'absolute',
+                  left: P(70, 20).x - 40,
+                  top: P(70, 20).y - 40,
+                  width: 54 * K + 80,
+                  height: 52 * K + 80,
+                  borderRadius: '45%',
+                  background: 'radial-gradient(circle, rgba(255,150,60,0.55) 0%, rgba(255,107,0,0) 70%)',
+                  opacity: nhiet,
+                  filter: 'blur(6px)',
+                }}
+              />
+            )}
+            <Sparkle x={sticker.x} y={sticker.y} at={fTem + 4} f={f} />
           </Camera>
-          <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 46%, rgba(255,120,30,0.25) 0%, rgba(0,0,0,0.35) 60%)'}} />
-          <div style={{position: 'absolute', left: LEFT, top: TOP}}>
-            <Cylinder width={CW} kiemDinh tem={1} mangCo={mangCo} temChongGia={tem} holo={holo} />
-          </div>
-          {/* hơi nóng làm co màng */}
-          {nhiet > 0 && (
-            <div
-              style={{
-                position: 'absolute',
-                left: P(70, 20).x - 40,
-                top: P(70, 20).y - 40,
-                width: 54 * K + 80,
-                height: 52 * K + 80,
-                borderRadius: '45%',
-                background: 'radial-gradient(circle, rgba(255,150,60,0.55) 0%, rgba(255,107,0,0) 70%)',
-                opacity: nhiet,
-                filter: 'blur(6px)',
-              }}
-            />
-          )}
-          <Sparkle x={sticker.x} y={sticker.y} at={fTem + 4} f={f} />
-        </Camera>
         )}
 
         <Leader x1={s3 ? 200 : 250} y1={s3 ? 662 : 668} x2={film.x} y2={film.y} p={prog(f, fNiem + 12, 10)} color={C.cam} />

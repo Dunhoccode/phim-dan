@@ -260,45 +260,45 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
           </>
         ) : (
           <>
-        <Camera scale={1.25} blur={16}>
-          <Kitchen />
-        </Camera>
-        <AbsoluteFill style={{background: 'rgba(8,8,8,0.5)'}} />
-        <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 50%, rgba(255,120,30,0.25) 0%, rgba(0,0,0,0) 50%)'}} />
-        {binh.map((b) => {
-          if (!b.hien) return null;
-          const h = b.w * 1.9;
-          const top = DAY_CAN - h * (376 / 380);
-          const scaleW = b.w + 70;
-          const flash = b.du ? 0 : Math.max(0, 1 - Math.abs(f - b.fNhan) / 14);
-          return (
-            <div key={b.kg} style={{position: 'absolute', left: b.cx - scaleW / 2, top: b.y, width: scaleW}}>
-              <div style={{position: 'absolute', left: (scaleW - b.w) / 2, top}}>
-                <Cylinder width={b.w} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
-              </div>
-              <div style={{position: 'absolute', left: 0, top: DAY_CAN}}>
-                <Scale width={scaleW} kg={b.reading ? b.can : null} ok={b.xong ? b.du : undefined} flash={flash} />
-              </div>
-              {/* nhãn trên đầu bình */}
-              {b.pNhan > 0.01 && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: -40,
-                    right: -40,
-                    top: top - 30,
-                    display: 'flex',
-                    justifyContent: 'center',
-                    transform: `scale(${b.pNhan})`,
-                    transformOrigin: '50% 100%',
-                  }}
-                >
-                  <NhanCan du={b.du} kg={b.kg} />
+            <Camera scale={1.25} blur={16}>
+              <Kitchen />
+            </Camera>
+            <AbsoluteFill style={{background: 'rgba(8,8,8,0.5)'}} />
+            <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 50%, rgba(255,120,30,0.25) 0%, rgba(0,0,0,0) 50%)'}} />
+            {binh.map((b) => {
+              if (!b.hien) return null;
+              const h = b.w * 1.9;
+              const top = DAY_CAN - h * (376 / 380);
+              const scaleW = b.w + 70;
+              const flash = b.du ? 0 : Math.max(0, 1 - Math.abs(f - b.fNhan) / 14);
+              return (
+                <div key={b.kg} style={{position: 'absolute', left: b.cx - scaleW / 2, top: b.y, width: scaleW}}>
+                  <div style={{position: 'absolute', left: (scaleW - b.w) / 2, top}}>
+                    <Cylinder width={b.w} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
+                  </div>
+                  <div style={{position: 'absolute', left: 0, top: DAY_CAN}}>
+                    <Scale width={scaleW} kg={b.reading ? b.can : null} ok={b.xong ? b.du : undefined} flash={flash} />
+                  </div>
+                  {/* nhãn trên đầu bình */}
+                  {b.pNhan > 0.01 && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: -40,
+                        right: -40,
+                        top: top - 30,
+                        display: 'flex',
+                        justifyContent: 'center',
+                        transform: `scale(${b.pNhan})`,
+                        transformOrigin: '50% 100%',
+                      }}
+                    >
+                      <NhanCan du={b.du} kg={b.kg} />
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          );
-        })}
+              );
+            })}
           </>
         )}
         {/* chú thích minh hoạ */}
