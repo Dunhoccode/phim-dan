@@ -21,7 +21,7 @@ export type Shot3D = {
 };
 export type XY = {x: number; y: number};
 
-const DS = ((taiNguyen as {ba_d?: Record<string, Shot3D>}).ba_d ?? {}) as Record<string, Shot3D>;
+const DS = ((taiNguyen as unknown as {ba_d?: Record<string, Shot3D>}).ba_d ?? {}) as Record<string, Shot3D>;
 export const DUNG_3D = (noiDung as {dung3D?: boolean}).dung3D !== false;
 export const shot3D = (ten: string): Shot3D | null => (DUNG_3D ? DS[ten] ?? null : null);
 

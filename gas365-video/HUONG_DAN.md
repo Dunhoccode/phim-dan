@@ -49,7 +49,7 @@ Sửa xong chạy **`npm run tat-ca`** là có video mới (khoảng 2–3 phút
 > - san_pham: “tiêu chuẩn”, “số seri”, “truy xuất”, “số kiểm định”, “đảm bảo”, “trọng lượng”, “12kg”
 > - nha_may: “chiết nạp”, “niêm màng co”, “tem chống”
 > - phan_phoi: “đại lý”, “chuyển”, “quý khách”
-> - kiem_tra: “tem”, “niêm màng co”, “đầy đủ”, “kiểm tra trọng lượng”, “bình thiếu”, “10”, “11kg”
+> - kiem_tra: “tem”, “niêm màng co”, “đầy đủ”, “kiểm tra trọng lượng”, “loại bình”, “10kg”, “11kg”, “lưu ý”, “12kg”, “an toàn”
 > - phieu_giao_nhan: “yêu cầu”, “phiếu giao nhận”, “số seri”, “bình gas”, “quyền lợi”
 > - ket: “sắp có mặt”, “xã”, “an toàn”, “chuyên nghiệp”, “giá tốt”
 >

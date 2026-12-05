@@ -52,6 +52,7 @@ def canh_hook(vl):
     """Cảnh 1: camera bắt đầu sát tấm số seri rồi lùi ra thấy cả bình."""
     D.dung_studio(vl)
     b = D.dung_binh('binh', vl)
+    D.den_chi_chieu_vat()
     cam = D.tao_camera(lens=70, fstop=4)
     N = 40
     seri = (0, -0.151, 0.368)
@@ -95,11 +96,13 @@ def _bokeh(seed, mau, n=16, vung=((-0.45, 0.45), (0.55, 1.35), (0.3, 1.05)), r=(
 
 
 def _can_canh(vl, bokeh_mau, seed):
-    D.dung_studio(vl, tam_den=(0, 0, 0.5), cuong_do=0.9)
-    D.den('can_canh', 'AREA', (-0.55, -0.95, 0.95), (0, 0, 0.55), (255, 244, 228), 22, co=0.5)
-    D.den('vien_tren', 'AREA', (0.35, 0.45, 1.0), (0, 0, 0.56), (255, 236, 210), 18, co=0.4)
+    D.dung_studio(vl, tam_den=(0, 0, 0.5), cuong_do=0.6)
+    D.den('can_canh', 'AREA', (-0.55, -0.95, 0.95), (0, 0, 0.55), (255, 244, 228), 12, co=0.8)
+    D.den('vien_tren', 'AREA', (0.35, 0.45, 1.0), (0, 0, 0.56), (255, 236, 210), 7, co=0.6)
     _bokeh(seed, bokeh_mau)
-    return D.dung_binh('binh', vl, lo_tay=(0.13, 0.3, 0.078))
+    b = D.dung_binh('binh', vl, lo_tay=(0.13, 0.3, 0.078))
+    D.den_chi_chieu_vat()
+    return b
 
 
 TEM = (0, -0.0459, 0.5505)
@@ -141,7 +144,8 @@ DON_VI = [(10, 0.74, -0.46, 7), (11, 0.86, 0.0, -5), (12, 1.0, 0.46, 2)]
 
 
 def canh_can(vl):
-    """Cảnh 5 (cân): đầu tiên chỉ bình 12kg; camera lùi + lia trái khi bình 10kg, 11kg trượt vào."""
+    """Cảnh 5 (cân): đầu tiên chỉ bình 12kg; camera lùi + lia trái khi bình 10kg, 11kg trượt vào (0–24),
+    rồi đẩy máy vào bình 12kg tiêu chuẩn (25–44)."""
     D.dung_studio(vl, tam_den=(0, 0, 0.3), cuong_do=1.15)
     don_vi = []
     for kg, s, x, xoay in DON_VI:
@@ -150,22 +154,30 @@ def canh_can(vl):
         don_vi.append((kg, x, c, b))
     cam = D.tao_camera(lens=50, fstop=5.6)
     D.den_chi_chieu_vat()
-    N = 25
+    N1, N = 25, 45
 
     def dat(k):
-        t = D.em(k / (N - 1))
+        u = min(k, N1 - 1) / (N1 - 1)
+        t = D.em(u)
         for kg, x, c, b in don_vi:
-            xx = x if kg == 12 else x - (1 - D.cham_dan(k / (N - 1), 2)) * 1.9
+            xx = x if kg == 12 else x - (1 - D.cham_dan(u, 2)) * 1.9
             c.goc.location = (xx, 0, 0)
             b.dat(vi_tri=(xx, 0, c.mat_can))
         tam = lerp((0.46, 0, 0.148), (0, 0, 0.139), t)
-        D.dat_camera(cam, D.quy_dao(tam, lerp(3.05, 3.7, t), 0, 8), tam, lay_net=(tam[0], -0.19, 0.3))
+        d, az = lerp(3.05, 3.7, t), 0.0
+        if k >= N1:  # đẩy máy vào bình 12kg
+            t2 = D.em((k - (N1 - 1)) / (N - N1))
+            tam = lerp(tam, (0.46, 0, 0.15), t2)
+            d, az = lerp(d, 2.67, t2), lerp(0, 5, t2)
+        D.dat_camera(cam, D.quy_dao(tam, d, az, 8), tam, lay_net=(tam[0], -0.19, 0.3))
 
     neo = {}
     for kg, x, c, b in don_vi:
         for k in ('lcd_tt', 'lcd_tp', 'lcd_dt', 'lcd_dp', 'lcd'):
             neo[f'{k}{kg}'] = lambda c=c, k=k: c.diem(k)
         neo[f'dinh{kg}'] = lambda b=b: b.diem('dinh')
+        neo[f'trai{kg}'] = lambda b=b: b.diem('trai')
+        neo[f'phai{kg}'] = lambda b=b: b.diem('phai')
     return dict(N=N, dat=dat, neo=neo, cam=cam)
 
 

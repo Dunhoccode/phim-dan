@@ -8,7 +8,7 @@ import {C, FONT} from '../theme';
 import type {Canh} from '../timeline';
 import {Clip3D, doiKhung, LCD3D, neo, shot3D} from '../ba_d';
 import {CheckCircle} from '../ui/common';
-import {IconLoupe, XCircle} from '../ui/Icons';
+import {IconLoupe, IconShield, XCircle} from '../ui/Icons';
 import {StepCard} from '../ui/Overlay';
 import {Ambience, Camera, ClipBg, Pill, Sfx, Shot, Vignette} from './shared';
 
@@ -92,6 +92,30 @@ const BINH = [
   {kg: 12, w: 272, cx: 862, du: true},
 ];
 
+/** thẻ xanh lớn: "BÌNH 12 KG TIÊU CHUẨN", "AN TOÀN CHO QUÝ KHÁCH" */
+const TheXanh: React.FC<{icon: React.ReactNode; children: React.ReactNode}> = ({icon, children}) => (
+  <div
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      padding: '8px 32px 8px 12px',
+      borderRadius: 999,
+      background: C.xanh,
+      border: '5px solid #fff',
+      color: '#fff',
+      fontFamily: FONT,
+      fontWeight: 900,
+      fontSize: 42,
+      whiteSpace: 'nowrap',
+      boxShadow: '0 14px 30px rgba(0,0,0,0.5)',
+    }}
+  >
+    {icon}
+    {children}
+  </div>
+);
+
 /** nhãn THIẾU x KG / ĐỦ 12 KG trên đầu bình */
 const NhanCan: React.FC<{du: boolean; kg: number}> = ({du, kg}) => (
   <div
@@ -126,9 +150,12 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
   const fDay = canh.cue('đầy đủ', 3.6);
   const fKiem2 = canh.cue('kiểm tra trọng lượng', 4.5);
   const fTrong = canh.cue('trọng lượng', 4.9);
-  const fThieu = canh.cue('bình thiếu', 6.4);
-  const f10 = canh.cue('10', 7.4);
-  const f11 = canh.cue('11kg', 7.7);
+  const fThieu = canh.cue('loại bình', 6.3);
+  const f10 = canh.cue('10kg', 7.1);
+  const f11 = canh.cue('11kg', 8.4);
+  const fLuuY = canh.cue('lưu ý', 10.2);
+  const f12 = canh.cue('12kg', 11.5);
+  const fAn = canh.cue('an toàn', 13.4);
   const s2 = fKiem2 - 8;
 
   /* ---- shot 1: kính lúp soi tem + màng co ---- */
@@ -158,9 +185,16 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
   const nhan10 = pop(f, f10 - 2, 10, 230);
   const nhan11 = pop(f, f11 - 2, 10, 230);
   const nhan12 = pop(f, fTrong + 20, 12, 200);
-  const minhHoa = prog(f, fThieu, 14);
+  const minhHoa = prog(f, fThieu, 14) * (1 - prog(f, fLuuY - 4, 12));
+  // "Lưu ý quý khách sử dụng bình 12kg tiêu chuẩn...": đẩy máy vào bình 12kg, mờ nhãn bình thiếu
+  const luuY = prog(f, fLuuY - 2, 12);
+  const the12 = pop(f, f12 - 2, 12, 200);
+  const theAn = pop(f, fAn - 2, 12, 200);
 
-  const k3 = s3b ? doiKhung(f, [[s2, 0], [fThieu - 12, 0], [fThieu + 12, s3b.soKhung - 1]], s3b.soKhung) : 0;
+  const kRong = s3b ? Math.min(24, s3b.soKhung - 1) : 0; // khung lùi ra thấy cả 3 bình
+  const k3 = s3b
+    ? doiKhung(f, [[s2, 0], [fThieu - 12, 0], [fThieu + 12, kRong], [fLuuY - 2, kRong], [fLuuY + 22, s3b.soKhung - 1]], s3b.soKhung)
+    : 0;
   const binh = BINH.map((b, i) => {
     const pNhan = i === 0 ? nhan10 : i === 1 ? nhan11 : nhan12;
     const fNhan = i === 0 ? f10 : f11;
@@ -237,8 +271,24 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
               const dinh = n('dinh');
               return (
                 <React.Fragment key={b.kg}>
+                  {b.du && the12 > 0.01 && s3b.neo.trai12 && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: n('trai').x - 44,
+                        top: dinh.y - 26,
+                        width: n('phai').x - n('trai').x + 88,
+                        height: Math.max(n('lcd_dt').y, n('lcd_dp').y) + 30 - (dinh.y - 26),
+                        borderRadius: 30,
+                        border: `6px solid ${C.xanhSang}`,
+                        boxShadow: `0 0 34px ${C.xanhSang}, inset 0 0 24px rgba(43,212,147,0.35)`,
+                        opacity: Math.min(1, the12) * (0.8 + 0.2 * Math.sin(f * 0.3)),
+                        transform: `scale(${1.15 - 0.15 * Math.min(1, the12)})`,
+                      }}
+                    />
+                  )}
                   <LCD3D tt={n('lcd_tt')} tp={n('lcd_tp')} dt={n('lcd_dt')} dp={n('lcd_dp')} kg={b.reading ? b.can : null} ok={b.xong ? b.du : undefined} flash={flash} />
-                  {b.pNhan > 0.01 && (
+                  {b.pNhan > 0.01 && (b.du || luuY < 1) && (
                     <div
                       style={{
                         position: 'absolute',
@@ -249,6 +299,7 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
                         justifyContent: 'center',
                         transform: `scale(${b.pNhan})`,
                         transformOrigin: '50% 100%',
+                        opacity: b.du ? 1 : 1 - luuY,
                       }}
                     >
                       <NhanCan du={b.du} kg={b.kg} />
@@ -272,7 +323,7 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
               const scaleW = b.w + 70;
               const flash = b.du ? 0 : Math.max(0, 1 - Math.abs(f - b.fNhan) / 14);
               return (
-                <div key={b.kg} style={{position: 'absolute', left: b.cx - scaleW / 2, top: b.y, width: scaleW}}>
+                <div key={b.kg} style={{position: 'absolute', left: b.cx - scaleW / 2, top: b.y, width: scaleW, opacity: b.du ? 1 : 1 - 0.6 * luuY}}>
                   <div style={{position: 'absolute', left: (scaleW - b.w) / 2, top}}>
                     <Cylinder width={b.w} kiemDinh tem={1} mangCo={1} temChongGia={1} holo={f * 0.014} />
                   </div>
@@ -334,7 +385,23 @@ export const Scene5Check: React.FC<{canh: Canh}> = ({canh}) => {
         </div>
       )}
 
+      {f >= f12 - 2 && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1390, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
+          <div style={{transform: `scale(${the12})`}}>
+            <TheXanh icon={<CheckCircle size={58} />}>BÌNH 12 KG TIÊU CHUẨN</TheXanh>
+          </div>
+          {f >= fAn - 2 && (
+            <div style={{transform: `scale(${theAn})`}}>
+              <TheXanh icon={<IconShield size={62} color={C.xanhToi} />}>AN TOÀN CHO QUÝ KHÁCH</TheXanh>
+            </div>
+          )}
+        </div>
+      )}
+
       <Ambience name="bep" dur={canh.duration + 6} volume={0.28} />
+      <Sfx at={fLuuY - 2} name="whoosh" volume={0.3} />
+      <Sfx at={f12 - 2} name="ting" volume={0.4} />
+      <Sfx at={fAn - 2} name="success" volume={0.4} />
       <Sfx at={6} name="pop" volume={0.3} />
       <Sfx at={8} name="whoosh" volume={0.25} />
       <Sfx at={fTem - 2} name="pop" volume={0.4} />

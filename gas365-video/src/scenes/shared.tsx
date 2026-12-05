@@ -1,20 +1,22 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {prog} from '../anim';
+import {EASE_IO, prog} from '../anim';
 import {C} from '../theme';
 import {HIEU_UNG, T_CHUYEN} from '../timeline';
 
-/** Hiệu ứng vào cảnh/cảnh quay: zoom nhẹ + mờ dần -> rõ */
-export const Enter: React.FC<{children: React.ReactNode; skip?: boolean; dur?: number}> = ({children, skip, dur = T_CHUYEN}) => {
+/** Chuyển cảnh: cảnh mới hiện dần (mờ -> rõ, thu nhỏ nhẹ); `ra` = khung cảnh bắt đầu rời đi (nhoè + tối nhẹ dưới cảnh sau) */
+export const Enter: React.FC<{children: React.ReactNode; skip?: boolean; dur?: number; ra?: number}> = ({children, skip, dur = T_CHUYEN, ra}) => {
   const f = useCurrentFrame();
-  if (skip) return <AbsoluteFill>{children}</AbsoluteFill>;
-  const p = prog(f, 0, dur);
+  const p = skip ? 1 : prog(f, 0, dur, EASE_IO);
+  const q = ra === undefined ? 0 : prog(f, ra, dur, EASE_IO);
+  const mo = (1 - p) * 14 + q * 12;
+  const loc = [mo > 0.05 ? `blur(${mo}px)` : '', q > 0 ? `brightness(${1 - 0.2 * q})` : ''].join(' ').trim();
   return (
     <AbsoluteFill
       style={{
-        opacity: Math.min(1, p * 1.4),
-        transform: `scale(${1.1 - 0.1 * p})`,
-        filter: p < 1 ? `blur(${(1 - p) * 16}px)` : undefined,
+        opacity: p,
+        transform: p < 1 || q > 0 ? `scale(${(1.06 - 0.06 * p) * (1 + 0.04 * q)})` : undefined,
+        filter: loc || undefined,
       }}
     >
       {children}
@@ -31,7 +33,9 @@ export const Shot: React.FC<{from: number; to?: number; first?: boolean; childre
   name,
 }) => (
   <Sequence from={from} durationInFrames={to === undefined ? undefined : Math.max(1, to - from + T_CHUYEN)} name={name}>
-    <Enter skip={first}>{children}</Enter>
+    <Enter skip={first} ra={to === undefined ? undefined : to - from}>
+      {children}
+    </Enter>
   </Sequence>
 );
 

@@ -247,18 +247,18 @@ def vat_lieu_hologram(anh_chu):
 
 def tao_vat_lieu(anh):
     return {
-        'son_do': vat_lieu('son_do', (178, 26, 22), nham=0.32, phu=0.6),
-        'son_do_toi': vat_lieu('son_do_toi', (120, 20, 16), nham=0.45, phu=0.3),
+        'son_do': vat_lieu('son_do', (178, 26, 22), nham=0.5, phu=0.1),
+        'son_do_toi': vat_lieu('son_do_toi', (120, 20, 16), nham=0.6, phu=0.05),
         'dong': vat_lieu('dong', (225, 170, 70), nham=0.22, kim_loai=1.0),
         'nhua_do': vat_lieu('nhua_do', (229, 57, 53), nham=0.35),
         'mang': vat_lieu('mang_co', (245, 250, 255), nham=0.08, truyen=1.0, ior=1.38),
-        'nhan': vat_lieu('nhan', anh=anh['nhan'], alpha_anh=True, nham=0.35, phu=0.6),
-        'seri': vat_lieu('seri', anh=anh['seri'], alpha_anh=True, nham=0.3, phu=0.4),
-        'dai': vat_lieu('dai_kd', anh=anh['dai'], nham=0.3, phu=0.6),
-        'kd': vat_lieu('kd', anh=anh['kd'], alpha_anh=True, nham=0.3, phu=0.4),
+        'nhan': vat_lieu('nhan', anh=anh['nhan'], alpha_anh=True, nham=0.5, phu=0.08),
+        'seri': vat_lieu('seri', anh=anh['seri'], alpha_anh=True, nham=0.45, phu=0.08),
+        'dai': vat_lieu('dai_kd', anh=anh['dai'], nham=0.45, phu=0.08),
+        'kd': vat_lieu('kd', anh=anh['kd'], alpha_anh=True, nham=0.45, phu=0.08),
         'mang_in': vat_lieu('mang_in', anh=anh['mang'], alpha_anh=True, nham=0.15, phu=0.5),
         'tem': vat_lieu_hologram(anh['tem']),
-        'san': vat_lieu('san', (20, 20, 22), nham=0.28),
+        'san': vat_lieu('san', (20, 20, 22), nham=0.5),
         'tuong': vat_lieu('tuong', (19, 18, 18), nham=0.9),
         # cân điện tử
         'than_can': vat_lieu('than_can', (40, 45, 52), nham=0.45, phu=0.2),
@@ -686,17 +686,17 @@ def dung_studio(vl, nen=True, cuong_do=1.0, tam_den=(0, 0, 0.32)):
     k = cuong_do
     tx, ty, tz = tam_den
     ds = {
-        'chinh': den('chinh', 'AREA', (tx - 1.1, ty - 1.3, 1.25), (tx, ty, tz), (255, 244, 228), 120 * k, co=1.4, toa=90),
-        'phu': den('phu', 'AREA', (tx + 1.3, ty - 1.1, 0.55), (tx, ty, tz - 0.02), (220, 232, 255), 30 * k, co=1.0, toa=90),
-        'vien_cam': den('vien_cam', 'AREA', (tx + 0.85, ty + 0.75, 0.75), (tx, ty, tz), CAM, 170 * k, co=0.45, toa=50),
-        'vien_xanh': den('vien_xanh', 'AREA', (tx - 0.85, ty + 0.8, 0.65), (tx, ty, tz - 0.02), XANH, 110 * k, co=0.45, toa=50),
-        'dinh': den('dinh', 'AREA', (tx, ty - 0.2, 1.4), (tx, ty, tz + 0.08), (255, 250, 240), 35 * k, co=0.8, toa=80),
+        'chinh': den('chinh', 'AREA', (tx - 1.1, ty - 1.3, 1.25), (tx, ty, tz), (255, 244, 228), 70 * k, co=2.2, toa=90),
+        'phu': den('phu', 'AREA', (tx + 1.3, ty - 1.1, 0.55), (tx, ty, tz - 0.02), (220, 232, 255), 30 * k, co=1.6, toa=90),
+        'vien_cam': den('vien_cam', 'AREA', (tx + 0.85, ty + 0.75, 0.75), (tx, ty, tz), CAM, 80 * k, co=0.6, toa=50),
+        'vien_xanh': den('vien_xanh', 'AREA', (tx - 0.85, ty + 0.8, 0.65), (tx, ty, tz - 0.02), XANH, 50 * k, co=0.6, toa=50),
+        'dinh': den('dinh', 'AREA', (tx, ty - 0.2, 1.4), (tx, ty, tz + 0.08), (255, 250, 240), 12 * k, co=1.2, toa=80),
     }
     if nen:
-        ds['quang_nen'] = den('quang_nen', 'SPOT', (tx, -0.6, 1.6), (tx, 1.5, 0.8), CAM, 900, spot=34)
+        ds['quang_nen'] = den('quang_nen', 'SPOT', (tx, -0.6, 1.6), (tx, 1.5, 0.8), CAM, 700, spot=34)
     w = bpy.data.worlds.new('the_gioi')
     w.use_nodes = True
-    w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.004, 0.004, 0.005, 1)
+    w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.014, 0.013, 0.013, 1)  # ánh sáng nền dịu, bớt tương phản
     bpy.context.scene.world = w
     return ds
 

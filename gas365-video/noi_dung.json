@@ -53,7 +53,7 @@
       "chuTrenManHinh": "GIỚI THIỆU: VỎ BÌNH ĐẠT CHUẨN",
       "loiThoai": "Vỏ bình gas được sản xuất theo *tiêu chuẩn Việt Nam*, có *số seri* để ~truy xuất nguồn gốc~, có *số kiểm định* để ~đảm bảo an toàn~, và trọng lượng gas đủ *12kg* theo tiêu chuẩn.",
       "truoc": 0.5,
-      "sau": 0.6,
+      "sau": 0.4,
       "nghiGiuaCau": 0
     },
     {
@@ -62,7 +62,7 @@
       "ten": "NHÀ MÁY",
       "chuTrenManHinh": "BƯỚC 1: CHIẾT NẠP TẠI NHÀ MÁY",
       "loiThoai": "Bình gas được *chiết nạp* tại nhà máy, đóng *niêm màng co* và dán ~tem chống hàng giả~.",
-      "truoc": 0.6,
+      "truoc": 0.5,
       "sau": 0.6,
       "nghiGiuaCau": 0
     },
@@ -72,7 +72,7 @@
       "ten": "PHÂN PHỐI",
       "chuTrenManHinh": "BƯỚC 2: ĐẠI LÝ → QUÝ KHÁCH",
       "loiThoai": "Sau đó được phân phối qua *kênh đại lý*, chuyển đến tận tay ~quý khách~.",
-      "truoc": 0.6,
+      "truoc": 0.5,
       "sau": 0.5,
       "nghiGiuaCau": 0
     },
@@ -81,9 +81,9 @@
       "loai": "kiem_tra",
       "ten": "KIỂM TRA KHI NHẬN",
       "chuTrenManHinh": "BƯỚC 3: KIỂM TRA KHI NHẬN GAS",
-      "loiThoai": "Khi nhận gas, quý khách nên kiểm tra *tem*, *niêm màng co* còn đầy đủ, và ~kiểm tra trọng lượng gas~, tránh mua phải bình thiếu, chỉ còn *10 hoặc 11kg*.",
+      "loiThoai": "Khi nhận gas, quý khách nên kiểm tra *tem*, *niêm màng co* còn đầy đủ, và ~kiểm tra trọng lượng gas~, tránh mua phải loại bình gas thiếu *10kg* và bình gas *11kg*. Lưu ý quý khách sử dụng ~bình 12kg tiêu chuẩn~ để ~đảm bảo an toàn~ cho quý khách.",
       "truoc": 0.5,
-      "sau": 0.9,
+      "sau": 0.5,
       "nghiGiuaCau": 0
     },
     {
@@ -93,7 +93,7 @@
       "chuTrenManHinh": "BƯỚC 4: PHIẾU GIAO NHẬN",
       "loiThoai": "Đồng thời, yêu cầu đại lý cung cấp *phiếu giao nhận* có *số seri* của bình gas, để ~đảm bảo quyền lợi~ cho chính mình.",
       "truoc": 0.5,
-      "sau": 0.7,
+      "sau": 0.5,
       "nghiGiuaCau": 0
     },
     {
@@ -102,7 +102,7 @@
       "ten": "SẮP CÓ MẶT",
       "loiThoai": "*Gas 365* sắp có mặt tại *xã Mậu A*. ~An toàn hơn~, ~chuyên nghiệp hơn~, ~giá tốt hơn~!",
       "truoc": 0.5,
-      "sau": 2.2,
+      "sau": 1.4,
       "nghiGiuaCau": 0.3
     }
   ]

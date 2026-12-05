@@ -81,7 +81,7 @@ export const Gas365: React.FC = () => {
             durationInFrames={c.duration + (i < CANH.length - 1 ? T_CHUYEN : 0)}
             name={`${c.id} – ${c.cfg.ten}`}
           >
-            <Enter skip={i === 0}>
+            <Enter skip={i === 0} ra={i < CANH.length - 1 ? c.duration : undefined}>
               <Comp canh={c} />
             </Enter>
           </Sequence>

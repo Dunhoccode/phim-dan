@@ -6,7 +6,7 @@ export const FPS = 30;
 export const W = 1080;
 export const H = 1920;
 /** Số khung hình chồng lên nhau khi chuyển cảnh */
-export const T_CHUYEN = 10;
+export const T_CHUYEN = 14;
 
 export type KieuChu = 'cam' | 'xanh' | null;
 export type Tu = {text: string; style: KieuChu; start: number; end: number};
