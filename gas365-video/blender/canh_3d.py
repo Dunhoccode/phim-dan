@@ -1,5 +1,5 @@
 """
-Render các cảnh 3D cho video Gas 365 (Blender `bpy` + Cycles CPU).
+Render các cảnh 3D cho video quy trình bình gas (Blender `bpy` + Cycles CPU).
 
 Mỗi cảnh chỉ render ĐOẠN CÓ CHUYỂN ĐỘNG; Remotion tự canh đoạn đó theo giọng đọc và giữ khung cuối,
 nên sửa lời thoại / làm lại lồng tiếng KHÔNG cần render 3D lại.
@@ -11,8 +11,10 @@ Chạy:
   python3 blender/canh_3d.py --xem              -> xem nhanh bố cục (ảnh nhỏ, ít mẫu) -> out/blender/xem/
   python3 blender/canh_3d.py --chi-neo          -> chỉ tính lại điểm neo (vài giây)
   python3 blender/canh_3d.py hook --lai         -> render lại cả các khung đã có
+  python3 blender/canh_3d.py --ban khong_thuong_hieu   -> render cho bản khác (noi_dung.json -> cacBan)
 
 Kết quả: public/3d/<ten>.mp4 (hoặc .jpg/.png với ảnh tĩnh) + public/3d/<ten>.json
+         (bản khác: public/3d/<bản>/..., khung hình ở out/blender/<bản>/...)
 Danh sách cảnh: hook, san_pham, mang_co, nhan_hang, can, ket
 """
 import argparse
@@ -262,10 +264,11 @@ def chay(ten, anh, args, moc_ma):
         bpy.ops.render.render(write_still=True)
         print(f'  [{ten}] khung {k}: {time.time() - t:.1f}s', flush=True)
 
+    goc_tep = f'3d/{D.BAN}/{ten}' if D.BAN else f'3d/{ten}'
     du = {
         'ten': ten,
         'loai': 'anh' if la_anh else 'video',
-        'tep': f'3d/{ten}.{cfg["anh"]}' if la_anh else f'3d/{ten}.mp4',
+        'tep': f'{goc_tep}.{cfg["anh"]}' if la_anh else f'{goc_tep}.mp4',
         'soKhung': N,
         'rong': rw,
         'cao': rh,
@@ -303,7 +306,14 @@ def main():
     ap.add_argument('--lai', action='store_true', help='render lại cả khung đã có')
     ap.add_argument('--tiep', action='store_true', help='giữ mọi khung đã render (kể cả khi đã sửa mã), chỉ render khung còn thiếu')
     ap.add_argument('--luu-blend', action='store_true', help='lưu file .blend để mở bằng Blender')
+    ap.add_argument('--ban', type=str, default=os.environ.get('BAN', ''), help='bản video trong noi_dung.json -> cacBan (bỏ trống = bản chính)')
     args = ap.parse_args(sys.argv[1:])
+    global RA, KHUNG_DIR
+    D.chon_ban(args.ban.strip())
+    RA = os.path.join(D.GOC, 'public', '3d', D.BAN) if D.BAN else os.path.join(D.GOC, 'public', '3d')
+    KHUNG_DIR = os.path.join(D.GOC, 'out', 'blender', D.BAN) if D.BAN else os.path.join(D.GOC, 'out', 'blender')
+    if D.BAN:
+        print(f'Bản: {D.BAN} (thương hiệu "{D.TEN_HIEU}", seri {D.SERI})', flush=True)
     ds = args.canh or list(CANH)
     sai = [c for c in ds if c not in CANH]
     if sai:

@@ -1,5 +1,6 @@
 import React from 'react';
 import {C, FONT} from '../theme';
+import {tachHieu, TEN_HIEU} from '../timeline';
 
 export type PersonProps = {
   width: number;
@@ -40,7 +41,7 @@ const Arm: React.FC<{
   </g>
 );
 
-/** Nhân vật phẳng (viewBox 300 x 620) – Mai (nhân viên Gas 365) hoặc khách hàng */
+/** Nhân vật phẳng (viewBox 300 x 620) – Mai (nhân viên cửa hàng) hoặc khách hàng */
 export const Person: React.FC<PersonProps> = ({
   width,
   variant = 'mai',
@@ -75,8 +76,10 @@ export const Person: React.FC<PersonProps> = ({
           <path d="M80 300 Q150 288 220 300 L221 312 Q150 300 79 312 Z" fill="#151515" />
           <path d="M79 312 Q150 300 221 312 L222 318 Q150 306 78 318 Z" fill={C.xanh} />
           <rect x={98} y={352} width={104} height={50} rx={9} fill="#151515" />
-          <text x={150} y={387} fontFamily={FONT} fontWeight={900} fontSize={27} textAnchor="middle" fill="#fff">
-            GAS <tspan fill={C.cam}>365</tspan>
+          {/* cỡ chữ co theo độ dài để nằm gọn trong bảng tên (rộng 104) */}
+          <text x={150} y={385} fontFamily={FONT} fontWeight={900} fontSize={Math.min(26, 96 / (TEN_HIEU.length * 0.67))} textAnchor="middle" fill="#fff">
+            {tachHieu()[0]}
+            <tspan fill={C.cam}>{tachHieu()[1]}</tspan>
           </text>
           <rect x={164} y={318} width={40} height={18} rx={3} fill="#fff" />
           <text x={184} y={332} fontFamily={FONT} fontWeight={800} fontSize={12} textAnchor="middle" fill="#222">

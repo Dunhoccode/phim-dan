@@ -1,5 +1,6 @@
 import React, {useId} from 'react';
 import {C, FONT} from '../theme';
+import {SO_SERI, TEN_HIEU} from '../timeline';
 
 export type CylinderProps = {
   width: number;
@@ -33,7 +34,7 @@ const SO_KIEM_DINH = 'KĐ 08/2026';
 /** Bình gas LPG 12kg, viewBox 200 x 340 */
 export const Cylinder: React.FC<CylinderProps> = ({
   width,
-  serial = '365-2408-1256',
+  serial = SO_SERI,
   glow = 0,
   regulator = false,
   regY = 0,
@@ -201,7 +202,7 @@ export const Cylinder: React.FC<CylinderProps> = ({
             />
             <rect x={76} y={26} width={48} height={7} fill={C.cam} opacity={0.85} />
             <text x={100} y={31.6} fontSize={5.4} fontWeight={900} fill="#fff" textAnchor="middle" fontFamily={FONT} letterSpacing={0.4}>
-              GAS 365
+              {TEN_HIEU}
             </text>
             <path d="M81 22 Q80 40 82 60" stroke="#fff" strokeOpacity={0.7} strokeWidth={1.6} fill="none" strokeLinecap="round" />
             <path d="M118 24 Q120 42 117 58" stroke="#fff" strokeOpacity={0.35} strokeWidth={1.2} fill="none" strokeLinecap="round" />

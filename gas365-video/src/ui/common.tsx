@@ -1,7 +1,8 @@
 import React from 'react';
 import {C, FONT} from '../theme';
+import {tachHieu, TEN_HIEU} from '../timeline';
 
-/** Ngọn lửa logo Gas 365 */
+/** Ngọn lửa logo */
 export const Flame: React.FC<{size?: number; style?: React.CSSProperties}> = ({size = 40, style}) => (
   <svg width={size} height={size * 1.2} viewBox="0 0 100 120" style={style}>
     <defs>
@@ -46,11 +47,23 @@ export const TextArrow: React.FC<{text: string; size: number; color: string}> = 
   );
 };
 
-export const Logo: React.FC<{size: number; style?: React.CSSProperties}> = ({size, style}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: size * 0.12, fontFamily: FONT, fontWeight: 900, fontSize: size, letterSpacing: -size * 0.01, lineHeight: 1, ...style}}>
+/** Chữ thương hiệu 2 màu (phần đầu trắng/`mauDau`, từ cuối cam) – theo "thuongHieu.ten" của bản đang xuất */
+export const ChuHieu: React.FC<{ten?: string; mauDau?: string}> = ({ten = TEN_HIEU, mauDau = C.trang}) => {
+  const [dau, cuoi] = tachHieu(ten);
+  return (
+    <>
+      {dau && <span style={{color: mauDau, whiteSpace: 'pre'}}>{dau}</span>}
+      <span style={{color: C.cam}}>{cuoi}</span>
+    </>
+  );
+};
+
+export const Logo: React.FC<{size: number; ten?: string; style?: React.CSSProperties}> = ({size, ten = TEN_HIEU, style}) => (
+  <div style={{display: 'flex', alignItems: 'center', gap: size * 0.12, fontFamily: FONT, fontWeight: 900, fontSize: size, letterSpacing: -size * 0.01, lineHeight: 1, whiteSpace: 'nowrap', ...style}}>
     <Flame size={size * 0.95} />
-    <span style={{color: C.trang}}>GAS</span>
-    <span style={{color: C.cam}}>365</span>
+    <span>
+      <ChuHieu ten={ten} />
+    </span>
   </div>
 );
 

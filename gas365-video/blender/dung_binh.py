@@ -1,5 +1,5 @@
 """
-Thư viện dựng cảnh 3D cho video Gas 365 (Blender chạy dạng gói Python `bpy`).
+Thư viện dựng cảnh 3D cho video quy trình bình gas (Blender chạy dạng gói Python `bpy`).
 
   - tao_anh()            : vẽ các ảnh dán (nhãn, số seri, kiểm định, tem chống giả, màng co) bằng Pillow
   - tao_vat_lieu(anh)    : bộ vật liệu dùng chung
@@ -12,7 +12,7 @@ Thư viện dựng cảnh 3D cho video Gas 365 (Blender chạy dạng gói Pytho
 """
 import math
 import os
-import json
+import sys
 
 import bpy
 import bmesh  # noqa: E402  (chỉ có sau khi nạp bpy)
@@ -21,12 +21,25 @@ from mathutils import Vector
 from PIL import Image, ImageDraw, ImageFont
 
 GOC = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-TEX = os.path.join(GOC, 'blender', '_tex')
 FONT = lambda w: os.path.join(GOC, 'public', 'fonts', f'BeVietnamPro-{w}.ttf')
+sys.path.insert(0, os.path.join(GOC, 'scripts'))
+import ban as _ban  # noqa: E402
 
-_nd = json.load(open(os.path.join(GOC, 'noi_dung.json'), encoding='utf-8'))
-SERI = next((c.get('soSeri') for c in _nd['canh'] if c.get('soSeri')), '365-2408-1256')
 SO_KD = 'KĐ 08/2026'
+BAN, TEX, SERI, TEN_HIEU = '', '', '', ''
+
+
+def chon_ban(ban=''):
+    """chọn bản video (noi_dung.json -> cacBan): đổi chữ thương hiệu, số seri và thư mục ảnh dán"""
+    global BAN, TEX, SERI, TEN_HIEU
+    nd = _ban.doc_noi_dung(ban)
+    BAN = ban
+    TEX = str(_ban.thu_muc_ban(os.path.join(GOC, 'blender', '_tex'), ban))
+    SERI = next((c.get('soSeri') for c in nd['canh'] if c.get('soSeri')), '365-2408-1256')
+    TEN_HIEU = (nd.get('thuongHieu') or {}).get('ten') or 'GAS'
+
+
+chon_ban()
 
 CAM = (255, 107, 0)
 XANH = (0, 168, 107)
@@ -67,7 +80,7 @@ LUA_TRONG = _bezier('M50 64 C56 78 68 84 68 98 C68 110 60 116 50 116 C40 116 32 
 
 
 def ngon_lua(d, x, y, s):
-    """ngọn lửa logo Gas 365, tâm (x, y), cao s"""
+    """ngọn lửa (logo), tâm (x, y), cao s"""
     k = s / 120
     for pts, mau in ((LUA_NGOAI, CAM), (LUA_TRONG, (255, 210, 74))):
         d.polygon([(x + (px - 50) * k, y + (py - 60) * k) for px, py in pts], fill=mau)
@@ -84,13 +97,19 @@ def tao_anh():
     d.rounded_rectangle([0, 0, W - 1, H - 1], 70, fill=(247, 244, 237, 255))
     d.rounded_rectangle([0, 0, W - 1, 230], 70, fill=(21, 21, 21, 255))
     d.rectangle([0, 160, W - 1, 230], fill=(21, 21, 21, 255))
+    # chữ thương hiệu: phần đầu trắng, từ cuối cam (vd GAS 365)
+    dau, _, cuoi = TEN_HIEU.rpartition(' ')
+    dau = dau + ' ' if dau else ''
     f = font(900, 150)
-    l, t, r, b = d.textbbox((0, 0), 'GAS 365', font=f)
+    l, t, r, b = d.textbbox((0, 0), TEN_HIEU, font=f)
+    if r - l > 1200:
+        f = font(900, int(150 * 1200 / (r - l)))
+        l, t, r, b = d.textbbox((0, 0), TEN_HIEU, font=f)
     x0 = (W - (r - l)) / 2 + 60
     ngon_lua(d, x0 - 110, 118, 170)
-    d.text((x0 - l, 115 - (b - t) / 2 - t), 'GAS ', font=f, fill=(255, 255, 255))
-    lg = d.textlength('GAS ', font=f)
-    d.text((x0 - l + lg, 115 - (b - t) / 2 - t), '365', font=f, fill=CAM)
+    d.text((x0 - l, 115 - (b - t) / 2 - t), dau, font=f, fill=(255, 255, 255))
+    lg = d.textlength(dau, font=f)
+    d.text((x0 - l + lg, 115 - (b - t) / 2 - t), cuoi, font=f, fill=CAM)
     ngon_lua(d, 330, 600, 420)
     d.text((560, 330), 'LPG', font=font(900, 330), fill=(34, 34, 34))
     d.text((575, 700), '12 KG', font=font(800, 160), fill=(80, 80, 80))
@@ -144,7 +163,7 @@ def tao_anh():
     im = Image.new('RGBA', (W, H), CAM + (235,))
     d = ImageDraw.Draw(im)
     for i in range(4):
-        chu_giua(d, (i * W / 4, 0, (i + 1) * W / 4, H), 'GAS 365', font(900, 80), (255, 255, 255))
+        chu_giua(d, (i * W / 4, 0, (i + 1) * W / 4, H), TEN_HIEU, font(900, 80), (255, 255, 255))
     ra['mang'] = os.path.join(TEX, 'mang.png')
     im.save(ra['mang'])
     return ra

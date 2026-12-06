@@ -5,13 +5,13 @@ import {Cylinder} from '../art/Cylinder';
 import {Kitchen} from '../art/Kitchen';
 import {Person} from '../art/Person';
 import {C, FONT} from '../theme';
-import type {Canh} from '../timeline';
-import {CheckCircle, SIG_A, SIG_B, Signature} from '../ui/common';
+import {SO_SERI, type Canh} from '../timeline';
+import {CheckCircle, ChuHieu, SIG_A, SIG_B, Signature} from '../ui/common';
 import {IconDoc, IconShield} from '../ui/Icons';
 import {StepCard} from '../ui/Overlay';
 import {Ambience, Camera, ClipBg, Hearts, Sfx, Vignette} from './shared';
 
-const SERIAL = '365-2408-1256';
+const SERIAL = SO_SERI;
 
 /* ---- phiếu giao nhận ---- */
 const Receipt: React.FC<{rows: number[]; serialP: number; sigA: number; sigB: number; stamp: number}> = ({
@@ -43,7 +43,7 @@ const Receipt: React.FC<{rows: number[]; serialP: number; sigA: number; sigB: nu
       <div style={{background: C.cam, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 28px'}}>
         <span style={{fontWeight: 900, fontSize: 46, letterSpacing: 0.5}}>PHIẾU GIAO NHẬN</span>
         <span style={{background: '#151515', borderRadius: 10, padding: '4px 14px', fontWeight: 900, fontSize: 28}}>
-          GAS <span style={{color: C.cam}}>365</span>
+          <ChuHieu mauDau="#fff" />
         </span>
       </div>
       <div style={{padding: '8px 28px 0'}}>

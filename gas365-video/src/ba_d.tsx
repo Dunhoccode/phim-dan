@@ -1,11 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, Img, OffthreadVideo, staticFile} from 'remotion';
-import noiDung from '../noi_dung.json';
 import {C, FONT} from './theme';
+import {NOI_DUNG} from './timeline';
 import taiNguyen from './tai_nguyen.json';
 
 /**
- * Cảnh 3D render bằng Blender (blender/canh_3d.py -> public/3d/<ten>.mp4|jpg|png + <ten>.json).
+ * Cảnh 3D render bằng Blender (blender/canh_3d.py -> public/3d[/<bản>]/<ten>.mp4|jpg|png + <ten>.json).
  * Clip chỉ chứa đoạn có chuyển động; mỗi cảnh tự "đổi khung" theo mốc giọng đọc và giữ khung cuối,
  * nên sửa lời thoại không cần render 3D lại. Không có file 3D (hoặc "dung3D": false) -> cảnh dùng hình vẽ 2D.
  */
@@ -22,7 +22,7 @@ export type Shot3D = {
 export type XY = {x: number; y: number};
 
 const DS = ((taiNguyen as unknown as {ba_d?: Record<string, Shot3D>}).ba_d ?? {}) as Record<string, Shot3D>;
-export const DUNG_3D = (noiDung as {dung3D?: boolean}).dung3D !== false;
+export const DUNG_3D = (NOI_DUNG as {dung3D?: boolean}).dung3D !== false;
 export const shot3D = (ten: string): Shot3D | null => (DUNG_3D ? DS[ten] ?? null : null);
 
 /** khung của cảnh -> khung của clip: nội suy qua các mốc [khungCảnh, khungClip], ngoài khoảng thì giữ nguyên đầu/cuối */

@@ -6,10 +6,14 @@
     "loai: kiểu cảnh (hook, san_pham, nha_may, phan_phoi, kiem_tra, phieu_giao_nhan, ket) – quyết định hình minh hoạ.",
     "truoc / sau: số giây trước và sau lời thoại trong cảnh. nghiGiuaCau: số giây nghỉ thêm sau mỗi dấu chấm (giữa 2 câu).",
     "cachDoc: chữ hiện trên phụ đề -> cách giọng đọc phát âm (dùng cho số, đơn vị, từ viết tắt).",
-    "thoiLuongVideo: nếu tổng ngắn hơn toiThieu, phần thiếu được chia đều vào đuôi các cảnh."
+    "thoiLuongVideo: nếu tổng ngắn hơn toiThieu, phần thiếu được chia đều vào đuôi các cảnh.",
+    "thuongHieu.ten: chữ thương hiệu in trên logo, thanh trên cùng, nhãn bình, màng co, xe tải, áo nhân viên, biển đại lý, phiếu giao nhận (từ cuối tô CAM). tieuDeKet: chữ to ở cảnh cuối (bỏ trống = dùng ten).",
+    "cacBan: các bản video khác. Mỗi bản CHỈ ghi phần khác bản chính; phần còn lại lấy từ bản chính. Xuất bản không thương hiệu: npm run tat-ca:khong-thuong-hieu"
   ],
   "giongDoc": "vi-VN-HoaiMyNeural",
   "tocDo": "+5%",
+  "tepVideo": "gas365_quy_trinh_binh_gas.mp4",
+  "caption": "caption.txt",
   "thuongHieu": {
     "ten": "GAS 365",
     "slogan": "Chuỗi cửa hàng toàn quốc",
@@ -105,5 +109,25 @@
       "sau": 1.4,
       "nghiGiuaCau": 0.3
     }
-  ]
+  ],
+  "cacBan": {
+    "khong_thuong_hieu": {
+      "_ghiChu": "Bản KHÔNG có thương hiệu Gas 365 – giống hệt bản chính, chỉ khác những mục dưới đây.",
+      "tepVideo": "quy_trinh_binh_gas_khong_thuong_hieu.mp4",
+      "caption": "caption_khong_thuong_hieu.txt",
+      "thuongHieu": {
+        "ten": "GAS LPG",
+        "tieuDeKet": "CỬA HÀNG GAS",
+        "slogan": "Bình gas 12kg tiêu chuẩn"
+      },
+      "canh": {
+        "canh_1": {
+          "soSeri": "102-2408-1256"
+        },
+        "canh_7": {
+          "loiThoai": "*Cửa hàng gas* sắp có mặt tại *xã Mậu A*. ~An toàn hơn~, ~chuyên nghiệp hơn~, ~giá tốt hơn~!"
+        }
+      }
+    }
+  }
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import {Cylinder} from './Cylinder';
 import {Truck} from './Truck';
 import {C, FONT} from '../theme';
+import {TEN_HIEU} from '../timeline';
 
 /** Đường đêm vùng núi: sao, núi, nhà máy, đại lý (cảnh "phan_phoi") */
 export const DRIVE = 1700; // quãng đường camera đi theo xe (px)
@@ -124,7 +125,7 @@ export const Shop: React.FC<{glow: number}> = ({glow}) => (
         boxShadow: `0 0 ${20 + glow * 40}px rgba(255,107,0,${0.4 + glow * 0.4})`,
       }}
     >
-      ĐẠI LÝ <span style={{color: C.cam}}>GAS 365</span>
+      ĐẠI LÝ <span style={{color: C.cam}}>{TEN_HIEU}</span>
     </div>
   </div>
 );

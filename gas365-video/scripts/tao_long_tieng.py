@@ -7,6 +7,9 @@ Ghi  : public/long_tieng/canh_N.mp3  (mỗi cảnh một file)
 
 Chạy : python3 scripts/tao_long_tieng.py          (chỉ tạo lại cảnh có lời thoại đổi)
        python3 scripts/tao_long_tieng.py --tat-ca  (tạo lại toàn bộ)
+       python3 scripts/tao_long_tieng.py --ban khong_thuong_hieu
+             (bản khác trong noi_dung.json -> cacBan; ghi vào public/long_tieng/<bản>/,
+              cảnh nào lời thoại giống bản chính thì chép luôn giọng của bản chính)
 """
 import asyncio
 import hashlib
@@ -25,8 +28,12 @@ except ImportError:
     sys.exit("Thiếu edge-tts. Cài bằng: pip install edge-tts")
 
 GOC = Path(__file__).resolve().parent.parent
-NOI_DUNG = GOC / "noi_dung.json"
-THU_MUC_RA = GOC / "public" / "long_tieng"
+sys.path.insert(0, str(GOC / "scripts"))
+import ban as _ban  # noqa: E402
+
+BAN = _ban.ten_ban()
+THU_MUC_CHINH = GOC / "public" / "long_tieng"
+THU_MUC_RA = _ban.thu_muc_ban(THU_MUC_CHINH, BAN)
 FILE_THOI_GIAN = THU_MUC_RA / "thoi_gian.json"
 
 DAU_CAU = ".,!?;:…\"'“”()"
@@ -152,12 +159,16 @@ def ghep_moc(tu_hien_thi, moc, thoi_luong):
 
 async def main():
     tao_lai_het = "--tat-ca" in sys.argv
-    cau_hinh = json.loads(NOI_DUNG.read_text(encoding="utf-8"))
+    cau_hinh = _ban.doc_noi_dung(BAN)
+    if BAN:
+        print(f"Bản: {BAN} -> {THU_MUC_RA.relative_to(GOC)}")
     giong = cau_hinh.get("giongDoc", "vi-VN-HoaiMyNeural")
     toc_do = cau_hinh.get("tocDo", "+5%")
     cach_doc = cau_hinh.get("cachDoc", {})
     THU_MUC_RA.mkdir(parents=True, exist_ok=True)
     cu = json.loads(FILE_THOI_GIAN.read_text(encoding="utf-8")) if FILE_THOI_GIAN.exists() else {}
+    file_chinh = THU_MUC_CHINH / "thoi_gian.json"
+    chinh = json.loads(file_chinh.read_text(encoding="utf-8")) if BAN and file_chinh.exists() else {}
     moi = {}
 
     for canh in cau_hinh["canh"]:
@@ -171,9 +182,14 @@ async def main():
         dau_van = hashlib.sha1(f"{giong}|{toc_do}|{cau_doc}".encode("utf-8")).hexdigest()
         file_mp3 = THU_MUC_RA / f"{ma}.mp3"
 
+        mp3_chinh = THU_MUC_CHINH / f"{ma}.mp3"
         if not tao_lai_het and cu.get(ma, {}).get("hash") == dau_van and file_mp3.exists():
             print(f"= {ma}: giữ nguyên (lời thoại không đổi)")
             moc = cu[ma]["mocGoc"]
+        elif not tao_lai_het and chinh.get(ma, {}).get("hash") == dau_van and mp3_chinh.exists():
+            print(f"= {ma}: giống bản chính -> dùng lại giọng đọc của bản chính")
+            shutil.copyfile(mp3_chinh, file_mp3)
+            moc = chinh[ma]["mocGoc"]
         else:
             print(f"> {ma}: đang tạo giọng đọc...\n   \"{cau_doc}\"")
             moc = await doc(cau_doc, giong, toc_do, file_mp3)
@@ -183,7 +199,7 @@ async def main():
         moi[ma] = {
             "hash": dau_van,
             "loiThoai": canh["loiThoai"],
-            "file": f"long_tieng/{ma}.mp3",
+            "file": file_mp3.relative_to(GOC / "public").as_posix(),
             "thoiLuong": round(thoi_luong, 3),
             "tu": [
                 {"text": m["text"], "style": m["style"],

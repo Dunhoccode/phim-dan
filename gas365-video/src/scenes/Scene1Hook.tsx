@@ -4,7 +4,7 @@ import {EASE_IO, pop, prog, wobble} from '../anim';
 import {Cylinder} from '../art/Cylinder';
 import {Kitchen} from '../art/Kitchen';
 import {C, FONT} from '../theme';
-import type {Canh} from '../timeline';
+import {SO_SERI, type Canh} from '../timeline';
 import {Clip3D, doiKhung, KhungSang, neo, shot3D} from '../ba_d';
 import {IconFactory, IconHouse, IconShield} from '../ui/Icons';
 import {Camera, ClipBg, Leader, Pill, Sfx, Vignette} from './shared';
@@ -56,7 +56,7 @@ const Badge: React.FC<{text: string; bg: string; icon: React.ReactNode; p: numbe
  */
 export const Scene1Hook: React.FC<{canh: Canh}> = ({canh}) => {
   const f = useCurrentFrame();
-  const serial = canh.cfg.soSeri ?? '365-2408-1256';
+  const serial = canh.cfg.soSeri ?? SO_SERI;
   const fNguon = canh.cue('nguồn gốc', 2.2);
   const fDau = canh.cue('từ đâu', 3.1);
   const fAn = canh.cue('an toàn', 4.0);

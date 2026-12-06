@@ -4,10 +4,13 @@ import {pop, prog} from '../anim';
 import {Cylinder} from '../art/Cylinder';
 import {BELT_Y, Conveyor, CYL_TOP, CYL_W, FactoryBg, FillingStation} from '../art/Factory';
 import {C, FONT} from '../theme';
-import type {Canh} from '../timeline';
+import {SO_SERI, type Canh} from '../timeline';
 import {Clip3D, doiKhung, neo, shot3D} from '../ba_d';
 import {StepCard} from '../ui/Overlay';
 import {Ambience, Camera, ClipBg, Leader, Pill, Sfx, Shot, Vignette} from './shared';
+
+/** số seri của bình thứ k trên băng chuyền (số cuối tăng dần) */
+const seriThu = (k: number) => SO_SERI.replace(/(\d+)$/, (m) => String(Number(m) + k).padStart(m.length, '0'));
 
 /* cận cảnh cổ bình: rộng 760 */
 const CW = 760;
@@ -97,7 +100,7 @@ export const Scene3Factory: React.FC<{canh: Canh}> = ({canh}) => {
           </Camera>
           {[-2, -1, 0, 1, 2].map((k) => (
             <div key={k} style={{position: 'absolute', left: 540 - CYL_W / 2 + k * 340 + belt, top: CYL_TOP}}>
-              <Cylinder width={CYL_W} serial={`365-2408-${1256 + k}`} kiemDinh tem={1} mangCo={k > 0 ? 1 : 0} temChongGia={k > 0 ? 1 : 0} />
+              <Cylinder width={CYL_W} serial={seriThu(k)} kiemDinh tem={1} mangCo={k > 0 ? 1 : 0} temChongGia={k > 0 ? 1 : 0} />
             </div>
           ))}
           <Conveyor offset={belt} />

@@ -1,9 +1,15 @@
-# Video quảng cáo Gas 365 – Quy trình bình gas
+# Video quảng cáo – Quy trình bình gas (bản Gas 365 + bản không thương hiệu)
 
-Video dọc 1080×1920, 30fps, ~55,9 giây, H.264 + AAC (âm lượng chuẩn hoá −14 LUFS cho Facebook/Reels).
+Video dọc 1080×1920, 30fps, ~60 giây, H.264 + AAC (âm lượng chuẩn hoá −14 LUFS cho Facebook/Reels).
 
-- Video: `out/gas365_quy_trinh_binh_gas.mp4`
-- Nội dung đăng bài: `caption.txt` (bản sao trong `out/caption.txt`)
+| Bản | Video | Nội dung đăng bài | Lệnh xuất |
+|---|---|---|---|
+| Gas 365 (bản chính) | `out/gas365_quy_trinh_binh_gas.mp4` | `caption.txt` | `npm run tat-ca` |
+| Không thương hiệu | `out/quy_trinh_binh_gas_khong_thuong_hieu.mp4` | `caption_khong_thuong_hieu.txt` | `npm run tat-ca:khong-thuong-hieu` |
+
+Bản không thương hiệu giống hệt bản chính, chỉ khác: chữ "GAS 365" (logo, thanh trên cùng, nhãn bình, màng co, xe tải,
+áo nhân viên, biển đại lý, phiếu giao nhận) đổi thành "GAS LPG"; cảnh kết ghi "CỬA HÀNG GAS" và đọc
+"Cửa hàng gas sắp có mặt tại xã Mậu A…"; số seri bình đổi thành 102-2408-1256. Xem mục **Hai bản video** bên dưới.
 
 ## Cài đặt lần đầu
 
@@ -22,6 +28,37 @@ pip install edge-tts     # giọng đọc (cần Internet khi tạo giọng)
 | `npm run render` | Chỉ xuất MP4 (khi đã có giọng đọc) |
 | `npm run studio` | Mở Remotion Studio trên trình duyệt để xem/tua từng khung |
 | `npm run xem-truoc` | Ảnh chụp 24 thời điểm + video nhỏ 540×960 trong `out/xem_truoc/` |
+| `npm run tat-ca:khong-thuong-hieu` | Như `tat-ca` nhưng cho bản không thương hiệu (cũng có `long-tieng:…`, `render:…`, `studio:…`) |
+
+Mọi lệnh đều nhận thêm `-- --ban <tên bản>` để làm bản khác, vd. `npm run xem-truoc -- --ban khong_thuong_hieu`.
+
+## Hai bản video
+
+Nội dung cả hai bản nằm chung trong `noi_dung.json`. Phần chính ở trên là bản Gas 365; mục `cacBan` → `khong_thuong_hieu`
+**chỉ ghi những gì khác** bản chính:
+
+```json
+"cacBan": {
+  "khong_thuong_hieu": {
+    "tepVideo": "quy_trinh_binh_gas_khong_thuong_hieu.mp4",
+    "caption": "caption_khong_thuong_hieu.txt",
+    "thuongHieu": {"ten": "GAS LPG", "tieuDeKet": "CỬA HÀNG GAS", "slogan": "Bình gas 12kg tiêu chuẩn"},
+    "canh": {
+      "canh_1": {"soSeri": "102-2408-1256"},
+      "canh_7": {"loiThoai": "*Cửa hàng gas* sắp có mặt tại *xã Mậu A*. ~An toàn hơn~, ~chuyên nghiệp hơn~, ~giá tốt hơn~!"}
+    }
+  }
+}
+```
+
+- Sửa lời thoại/chữ ở phần chính → **cả hai bản** cùng đổi (nhớ xuất lại cả hai: `npm run tat-ca` và `npm run tat-ca:khong-thuong-hieu`).
+- Muốn bản không thương hiệu khác thêm chỗ nào: thêm vào `cacBan.khong_thuong_hieu` (vd. `"canh": {"canh_2": {"loiThoai": "..."}}`).
+- `thuongHieu.ten`: chữ in trên logo, thanh trên cùng, nhãn bình, màng co, xe tải, áo, biển đại lý, phiếu giao nhận (từ cuối tô cam).
+  `thuongHieu.tieuDeKet`: chữ to ở cảnh kết (bỏ trống = dùng `ten`).
+- Giọng đọc bản khác nằm trong `public/long_tieng/<bản>/` (cảnh nào lời giống bản chính thì chép luôn giọng bản chính),
+  cảnh 3D trong `public/3d/<bản>/`. Đổi `thuongHieu.ten` hoặc `soSeri` thì phải render 3D lại cho bản đó:
+  `npm run 3d:khong-thuong-hieu` (~1,5–2 giờ).
+- Có thể thêm bản thứ ba theo cùng cách (thêm một mục mới trong `cacBan`, rồi chạy các lệnh với `-- --ban <tên>`).
 
 ## Sửa nhanh chữ / lời thoại → chỉ cần sửa `noi_dung.json`
 
@@ -84,6 +121,7 @@ python3 blender/canh_3d.py --xem                # xem nhanh bố cục mọi c�
 python3 blender/canh_3d.py                      # render tất cả -> public/3d/ (~1,5–2 giờ trên CPU 4 nhân)
 python3 blender/canh_3d.py can --lai            # render lại riêng 1 cảnh
 python3 blender/canh_3d.py --chi-neo            # chỉ tính lại điểm neo (vài giây)
+python3 blender/canh_3d.py --ban khong_thuong_hieu   # render cho bản không thương hiệu -> public/3d/khong_thuong_hieu/
 npm run render                                  # xuất video, tự dùng các cảnh 3D có trong public/3d/
 ```
 
@@ -91,7 +129,8 @@ npm run render                                  # xuất video, tự dùng các 
   theo mốc giọng đọc (vd. màng co rơi đúng lúc đọc "niêm màng co", tem bật lên khi đọc "tem chống") rồi giữ khung cuối.
 - Chữ, số trên màn hình cân, nhãn THIẾU/ĐỦ, đường chỉ dẫn do Remotion vẽ đè, bám theo các điểm neo trong `public/3d/<ten>.json`.
 - Tắt 3D, quay về toàn bộ hình vẽ: đặt `"dung3D": false` trong `noi_dung.json`. Cảnh nào thiếu file 3D cũng tự dùng hình vẽ.
-- Số seri lấy từ `soSeri` trong `noi_dung.json` (sửa số seri thì render lại `hook san_pham mang_co nhan_hang can ket`).
+- Số seri lấy từ `soSeri`, chữ trên nhãn bình và màng co lấy từ `thuongHieu.ten` trong `noi_dung.json`
+  (sửa thì render lại cả 6 cảnh: `npm run 3d`, bản không thương hiệu: `npm run 3d:khong-thuong-hieu`).
 - Mã nguồn: `blender/dung_binh.py` (dựng bình, cân, phông, đèn, camera), `blender/canh_3d.py` (từng cảnh, góc máy, chuyển động).
   Thêm `--luu-blend` để lưu file `.blend` mở bằng phần mềm Blender.
 
@@ -104,7 +143,9 @@ npm run render                                  # xuất video, tự dùng các 
 | `src/Video.tsx` | Ghép cảnh theo `loai`, mốc "ĐỘ AN TOÀN", chip "BƯỚC x/4" |
 | `src/ba_d.tsx` | Ghép clip 3D: đổi khung theo giọng đọc, điểm neo, số trên cân 3D |
 | `src/art/` | Bình gas (màng co, tem chống giả, số kiểm định `SO_KIEM_DINH` trong `Cylinder.tsx`), cân, nhân viên Mai, xe tải, bếp, nhà máy, đường |
-| `src/ui/Overlay.tsx` | Phụ đề, thẻ "BƯỚC", chip GAS 365, đồng hồ "ĐỘ AN TOÀN" |
+| `src/ui/Overlay.tsx` | Phụ đề, thẻ "BƯỚC", chip thương hiệu, đồng hồ "ĐỘ AN TOÀN" |
+| `scripts/ban.mjs`, `scripts/ban.py` | Chọn bản video (trộn `cacBan` vào nội dung chính) |
+| `scripts/xuat_video.mjs` | Xuất một bản: chuẩn bị dữ liệu → render → chuẩn hoá âm lượng |
 | `scripts/tao_hieu_ung.sh` | Tạo lại các hiệu ứng âm thanh (cần ffmpeg) |
 
 Vùng an toàn: mọi chữ thông tin nằm trong khoảng y = 210 … 1700 (chừa ~200px trên/dưới cho giao diện Facebook).

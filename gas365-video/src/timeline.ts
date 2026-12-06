@@ -1,6 +1,12 @@
-import noiDung from '../noi_dung.json';
-import thoiGian from '../public/long_tieng/thoi_gian.json';
+import type noiDungGoc from '../noi_dung.json';
 import taiNguyen from './tai_nguyen.json';
+
+/** Nội dung của BẢN đang xuất (scripts/chuan_bi_tai_nguyen.mjs ghi vào tai_nguyen.json) */
+type NoiDung = Omit<typeof noiDungGoc, 'cacBan' | 'thuongHieu'> & {
+  thuongHieu: typeof noiDungGoc.thuongHieu & {tieuDeKet?: string};
+};
+const tn = taiNguyen as unknown as {noiDung: NoiDung; thoiGian: Record<string, DuLieuTG>; clips: Record<string, string>; nhac: string | null};
+const noiDung = tn.noiDung;
 
 export const FPS = 30;
 export const W = 1080;
@@ -50,8 +56,8 @@ const KET_CAU = /[.!?…]["”']?$/;
 
 const dsCanh: Canh[] = [];
 let con = 0;
-const tg = thoiGian as unknown as Record<string, DuLieuTG>;
-const clips = (taiNguyen as {clips: Record<string, string>}).clips;
+const tg = tn.thoiGian;
+const clips = tn.clips;
 
 const tho = noiDung.canh.map((cfg) => {
   const d = tg[cfg.id];
@@ -132,5 +138,14 @@ tho.forEach(({cfg, d, truoc, doanGiay, tongGiay}, index) => {
 export const CANH = dsCanh;
 export const TONG_KHUNG = con;
 export const NOI_DUNG = noiDung;
-export const NHAC: string | null = (taiNguyen as {nhac: string | null}).nhac;
+export const NHAC: string | null = tn.nhac;
 export const HIEU_UNG = noiDung.hieuUngAmThanh !== false;
+
+/** Chữ thương hiệu (in trên logo, xe, áo, nhãn bình...) tách làm 2: phần đầu (trắng) + từ cuối (cam) */
+export const TEN_HIEU = noiDung.thuongHieu?.ten || 'GAS';
+export const tachHieu = (ten: string = TEN_HIEU): [string, string] => {
+  const i = ten.lastIndexOf(' ');
+  return i < 0 ? ['', ten] : [ten.slice(0, i + 1), ten.slice(i + 1)];
+};
+/** số seri bình (cảnh có "soSeri" trong noi_dung.json) */
+export const SO_SERI = noiDung.canh.map((c) => (c as {soSeri?: string}).soSeri).find(Boolean) ?? '000-2408-1256';

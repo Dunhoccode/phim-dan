@@ -18,6 +18,9 @@ const viHoa = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const Scene7End: React.FC<{canh: Canh}> = ({canh}) => {
   const f = useCurrentFrame();
   const th = NOI_DUNG.thuongHieu;
+  const tieuDe = th.tieuDeKet || th.ten;
+  // chữ dài (vd CỬA HÀNG GAS) thì thu nhỏ cho vừa ngang màn hình
+  const coLogo = Math.min(150, Math.floor(960 / (tieuDe.length * 0.7 + 1.1)));
   const fSap = canh.cue('sắp có mặt', 1.6);
   const fXa = canh.cue('xã', 2.4);
   const camKet = th.camKet ?? ['AN TOÀN HƠN', 'CHUYÊN NGHIỆP HƠN', 'GIÁ TỐT HƠN'];
@@ -70,7 +73,7 @@ export const Scene7End: React.FC<{canh: Canh}> = ({canh}) => {
         }}
       >
         <div style={{position: 'relative', overflow: 'hidden', padding: '10px 20px'}}>
-          <Logo size={150} style={{filter: 'drop-shadow(0 12px 24px rgba(0,0,0,0.6))'}} />
+          <Logo size={coLogo} ten={tieuDe} style={{height: 150, filter: 'drop-shadow(0 12px 24px rgba(0,0,0,0.6))'}} />
           <div
             style={{
               position: 'absolute',

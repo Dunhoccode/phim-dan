@@ -3,10 +3,10 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {EASE, pop, prog} from '../anim';
 import {C, FONT} from '../theme';
 import {CANH, Tu} from '../timeline';
-import {Flame, TextArrow} from './common';
+import {ChuHieu, Flame, TextArrow} from './common';
 
 /* ------------------------------------------------------------------ */
-/*  Thanh trên: chip GAS 365 + BƯỚC x/n + đồng hồ ĐỘ AN TOÀN            */
+/*  Thanh trên: chip thương hiệu + BƯỚC x/n + đồng hồ ĐỘ AN TOÀN       */
 /* ------------------------------------------------------------------ */
 export type MocAnToan = {f: number; v: number};
 
@@ -59,8 +59,9 @@ export const TopBar: React.FC<{moc: MocAnToan[]; hienTu: number; anTu: number; b
           }}
         >
           <Flame size={34} />
-          <span style={{color: '#fff'}}>GAS</span>
-          <span style={{color: C.cam}}>365</span>
+          <span style={{whiteSpace: 'nowrap'}}>
+            <ChuHieu mauDau="#fff" />
+          </span>
         </div>
         {buoc && (
           <div

@@ -2,13 +2,17 @@
 //   node scripts/xem_truoc.mjs                 -> ảnh + video xem trước
 //   node scripts/xem_truoc.mjs --anh 0,45,300  -> chỉ chụp các khung chỉ định
 //   node scripts/xem_truoc.mjs --chi-anh       -> chỉ chụp ảnh các mốc
+//   thêm --ban <tên bản> để xem bản khác (noi_dung.json -> cacBan)
 import {bundle} from '@remotion/bundler';
+import {spawnSync} from 'node:child_process';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {GOC, tenBan} from './ban.mjs';
 
-const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BAN = tenBan();
+const cb = spawnSync('node', ['scripts/chuan_bi_tai_nguyen.mjs'], {stdio: 'inherit', cwd: GOC, env: {...process.env, BAN}});
+if (cb.status !== 0) process.exit(cb.status ?? 1);
 const RA = path.join(GOC, 'out', 'xem_truoc');
 fs.mkdirSync(RA, {recursive: true});
 const args = process.argv.slice(2);

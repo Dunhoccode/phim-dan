@@ -1,5 +1,6 @@
 import React from 'react';
 import {C, FONT} from '../theme';
+import {tachHieu} from '../timeline';
 
 const Wheel: React.FC<{x: number; y: number; rot: number}> = ({x, y, rot}) => (
   <g transform={`translate(${x} ${y})`}>
@@ -56,7 +57,8 @@ export const Truck: React.FC<{width: number; wheelRot: number; lights?: number; 
     <rect x={20} y={160} width={402} height={52} rx={6} fill="#1A1A1A" />
     <rect x={20} y={160} width={402} height={7} fill={C.cam} />
     <text x={40} y={201} fontFamily={FONT} fontWeight={900} fontSize={30} fill="#fff">
-      GAS <tspan fill={C.cam}>365</tspan>
+      {tachHieu()[0]}
+      <tspan fill={C.cam}>{tachHieu()[1]}</tspan>
     </text>
     <text x={406} y={199} fontFamily={FONT} fontWeight={700} fontSize={17} fill="#BFC5CC" textAnchor="end">
       VẬN CHUYỂN AN TOÀN

@@ -1,10 +1,15 @@
-// Tìm nhạc nền (assets/music) và video tự quay (assets/clips/canh_N.mp4),
-// chép vào public/_assets/ và ghi danh sách vào src/tai_nguyen.json.
+// Chuẩn bị dữ liệu cho Remotion -> src/tai_nguyen.json:
+//   nội dung của BẢN đang xuất (noi_dung.json, trộn "cacBan" nếu chọn bản khác), mốc giọng đọc,
+//   nhạc nền (assets/music), video tự quay (assets/clips/canh_N.mp4), cảnh 3D (public/3d).
+// Chạy: node scripts/chuan_bi_tai_nguyen.mjs [--ban <tên bản>]
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {docNoiDung, GOC, tenBan, thuMucBan} from './ban.mjs';
 
-const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BAN = tenBan();
+const noiDung = docNoiDung(BAN);
+const lenhBan = BAN ? ` -- --ban ${BAN}` : '';
+if (BAN) console.log(`▣ Bản: ${BAN}`);
 const NHAC = path.join(GOC, 'assets', 'music');
 const CLIPS = path.join(GOC, 'assets', 'clips');
 const DICH = path.join(GOC, 'public', '_assets');
@@ -20,7 +25,7 @@ const chep = (nguon, ten) => {
 };
 const docThuMuc = (d) => (fs.existsSync(d) ? fs.readdirSync(d).sort() : []);
 
-const ketQua = {nhac: null, clips: {}, ba_d: {}};
+const ketQua = {ban: BAN, tepVideo: noiDung.tepVideo ?? 'video.mp4', caption: noiDung.caption ?? 'caption.txt', nhac: null, clips: {}, ba_d: {}};
 const fileNhac = docThuMuc(NHAC).find((f) => /\.(mp3|wav|m4a|aac|ogg)$/i.test(f));
 if (fileNhac) {
   ketQua.nhac = chep(path.join(NHAC, fileNhac), 'nhac' + path.extname(fileNhac).toLowerCase());
@@ -36,9 +41,9 @@ for (const f of docThuMuc(CLIPS)) {
 }
 if (!Object.keys(ketQua.clips).length) console.log('▶ Không có video tự quay -> dùng minh hoạ động.');
 
-// Cảnh 3D đã render bằng Blender (public/3d/<ten>.json + .mp4/.jpg/.png)
-const BA_D = path.join(GOC, 'public', '3d');
-const dung3D = JSON.parse(fs.readFileSync(path.join(GOC, 'noi_dung.json'), 'utf8')).dung3D !== false;
+// Cảnh 3D đã render bằng Blender (public/3d[/<bản>]/<ten>.json + .mp4/.jpg/.png)
+const BA_D = thuMucBan(path.join(GOC, 'public', '3d'), BAN);
+const dung3D = noiDung.dung3D !== false;
 const co3D = [];
 for (const f of docThuMuc(BA_D)) {
   if (!dung3D || !f.endsWith('.json')) continue;
@@ -47,24 +52,26 @@ for (const f of docThuMuc(BA_D)) {
   ketQua.ba_d[d.ten] = d;
   co3D.push(d.ten);
 }
-console.log(co3D.length ? `◆ Cảnh 3D: ${co3D.join(', ')}` : `◆ ${dung3D ? 'Chưa có cảnh 3D (public/3d)' : 'Tắt 3D ("dung3D": false)'} -> dùng hình vẽ 2D.`);
+const thu3D = path.relative(GOC, BA_D).replaceAll(path.sep, '/');
+console.log(co3D.length ? `◆ Cảnh 3D: ${co3D.join(', ')}` : `◆ ${dung3D ? `Chưa có cảnh 3D (${thu3D})` : 'Tắt 3D ("dung3D": false)'} -> dùng hình vẽ 2D.`);
 
-const moi = JSON.stringify(ketQua) + '\n';
-if (!fs.existsSync(FILE_JSON) || fs.readFileSync(FILE_JSON, 'utf8') !== moi) fs.writeFileSync(FILE_JSON, moi);
-
-// Kiểm tra lời thoại đã được tạo giọng đọc chưa
-const noiDung = JSON.parse(fs.readFileSync(path.join(GOC, 'noi_dung.json'), 'utf8'));
-const fileTG = path.join(GOC, 'public', 'long_tieng', 'thoi_gian.json');
+// Lồng tiếng: kiểm tra lời thoại đã được tạo giọng đọc chưa
+const fileTG = path.join(thuMucBan(path.join(GOC, 'public', 'long_tieng'), BAN), 'thoi_gian.json');
 if (!fs.existsSync(fileTG)) {
-  console.error('✗ Chưa có lồng tiếng. Chạy: npm run long-tieng');
+  console.error(`✗ Chưa có lồng tiếng. Chạy: npm run long-tieng${lenhBan}`);
   process.exit(1);
 }
 const tg = JSON.parse(fs.readFileSync(fileTG, 'utf8'));
 const lech = noiDung.canh.filter((c) => !tg[c.id] || tg[c.id].loiThoai !== c.loiThoai);
 if (lech.length) {
-  console.error(`✗ Lời thoại ${lech.map((c) => c.id).join(', ')} đã sửa nhưng chưa tạo lại giọng đọc. Chạy: npm run long-tieng`);
+  console.error(`✗ Lời thoại ${lech.map((c) => c.id).join(', ')} đã sửa nhưng chưa tạo lại giọng đọc. Chạy: npm run long-tieng${lenhBan}`);
   process.exit(1);
 }
+ketQua.noiDung = noiDung;
+ketQua.thoiGian = Object.fromEntries(Object.entries(tg).map(([k, {file, thoiLuong, tu}]) => [k, {file, thoiLuong, tu}]));
+
+const moi = JSON.stringify(ketQua) + '\n';
+if (!fs.existsSync(FILE_JSON) || fs.readFileSync(FILE_JSON, 'utf8') !== moi) fs.writeFileSync(FILE_JSON, moi);
 let tong = 0;
 for (const c of noiDung.canh) {
   const v = tg[c.id];
